@@ -1,0 +1,382 @@
+@page "/pump"
+@inject ISerialPortService SerialPortService
+@inject ILogService LogService
+@inject PumpController PumpController
+@using System.Threading
+@using System.Threading.Tasks
+
+<h3>ポンプ制御システム</h3>
+
+<div class="container-fluid">
+    <!-- COMポート制御 -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>COMポート制御</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>COMポート選択:</label>
+                            <select class="form-select" @bind="selectedPort">
+                                @foreach (var port in availablePorts)
+                                {
+                                    <option value="@port">@port</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mt-3">
+                                <button class="btn btn-primary me-2" @onclick="OpenPort" disabled="@SerialPortService.IsOpen">接続</button>
+                                <button class="btn btn-secondary" @onclick="ClosePort" disabled="@(!SerialPortService.IsOpen)">切断</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <span class="badge @(SerialPortService.IsOpen ? "bg-success" : "bg-danger")">
+                            接続状態: @(SerialPortService.IsOpen ? "接続中" : "未接続")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ポンプ制御パネル -->
+    <div class="row">
+        @for (int i = 0; i < 6; i++)
+        {
+            var pumpIndex = i;
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>ポンプ @(i + 1) 号機</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>アドレス:</label>
+                                <select class="form-select mb-2" @bind="pumpAddresses[i]">
+                                    @for (int j = 0; j < 6; j++)
+                                    {
+                                        <option value="@j">@j</option>
+                                    }
+                                </select>
+
+                                <label>位置リセット:</label>
+                                <input type="number" class="form-control mb-2" @bind="placeResetValues[i]" />
+
+                                <label>初期速度:</label>
+                                <input type="number" class="form-control mb-2" @bind="initialSpeedValues[i]" />
+
+                                <label>勾配:</label>
+                                <input type="number" class="form-control mb-2" @bind="gradientValues[i]" />
+
+                                <label>最高速度:</label>
+                                <input type="number" class="form-control mb-2" @bind="maxSpeedValues[i]" />
+                            </div>
+                            <div class="col-md-6">
+                                <label>上昇移動:</label>
+                                <input type="number" class="form-control mb-2" @bind="moveUpValues[i]" />
+
+                                <label>下降移動:</label>
+                                <input type="number" class="form-control mb-2" @bind="moveDownValues[i]" />
+
+                                <label>ループ1:</label>
+                                <input type="number" class="form-control mb-2" @bind="loop1Values[i]" />
+
+                                <label>ループ2:</label>
+                                <input type="number" class="form-control mb-2" @bind="loop2Values[i]" />
+
+                                <label>パラメータ照会:</label>
+                                <select class="form-select mb-2" @bind="parameterQueries[i]">
+                                    <option value="?">プランジャーの絶対ポジション</option>
+                                    <option value="?1">初速</option>
+                                    <option value="?2">最高速度</option>
+                                    <option value="?3">カットオフ速度</option>
+                                    <option value="?4">プランジャーの実際位置</option>
+                                    <option value="?6">バルブのポジション</option>
+                                    <option value="?10">コマンドバッファのステータス</option>
+                                    <option value="?12">バックラッシュインクリメント</option>
+                                    <option value="?13">補助入力1のピン7ステータス</option>
+                                    <option value="?14">補助入力2のピン8ステータス</option>
+                                    <option value="?15">ポンプ初期化回数</option>
+                                    <option value="?16">プランジャーの移動数</option>
+                                    <option value="?17">バルブの移動数</option>
+                                    <option value="?18">最終レポート後のバルブの移動数</option>
+                                    <option value="?20">ファームウェアチェックサム</option>
+                                    <option value="?22">バルブ液体センサーの現在位置</option>
+                                    <option value="?23">ファームウェアバージョン</option>
+                                    <option value="?24">ゼロギャップインクリメント</option>
+                                    <option value="?29">デバイスステータス</option>
+                                    <option value="?76">ポンプのコンフィギュレーション</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 制御ボタン -->
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="btn-group-vertical w-100">
+                                    <div class="btn-group mb-2">
+                                        <button class="btn btn-outline-primary" @onclick="() => InitializePump(pumpIndex)">初期化</button>
+                                        <button class="btn btn-outline-primary" @onclick="() => PlaceResetPump(pumpIndex)">位置リセット</button>
+                                        <button class="btn btn-outline-primary" @onclick="() => SetInitialSpeed(pumpIndex)">初期速度設定</button>
+                                    </div>
+                                    <div class="btn-group mb-2">
+                                        <button class="btn btn-outline-primary" @onclick="() => SetGradient(pumpIndex)">勾配設定</button>
+                                        <button class="btn btn-outline-primary" @onclick="() => SetMaxSpeed(pumpIndex)">最高速度設定</button>
+                                        <button class="btn btn-outline-primary" @onclick="() => QueryParameter(pumpIndex)">パラメータ照会</button>
+                                    </div>
+                                    <div class="btn-group mb-2">
+                                        <button class="btn btn-outline-success" @onclick="() => MoveUpPump(pumpIndex)">上昇移動</button>
+                                        <button class="btn btn-outline-success" @onclick="() => MoveDownPump(pumpIndex)">下降移動</button>
+                                        <button class="btn btn-outline-warning" @onclick="() => LoopOperation(pumpIndex)">ループ実行</button>
+                                    </div>
+                                    <div class="btn-group mb-2">
+                                        <button class="btn btn-outline-danger" @onclick="() => StopPump(pumpIndex)">停止</button>
+                                        <button class="btn btn-outline-info" @onclick="() => GetStatus(pumpIndex)">ステータス確認</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 応答表示 -->
+                        <div class="mt-3">
+                            <label>応答:</label>
+                            <textarea class="form-control" rows="2" readonly>@pumpResponses[i]</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <!-- 定期ログ制御 -->
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h6>定期ログ制御</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>ログ間隔 (秒):</label>
+                            <input type="number" class="form-control" @bind="logInterval" min="1" max="60" />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mt-4">
+                                <button class="btn @(isLogging ? "btn-danger" : "btn-success")" @onclick="ToggleLogging">
+                                    @(isLogging ? "ログ停止" : "ログ開始")
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<string> availablePorts = new();
+    private string selectedPort = "";
+    
+    // ポンプ制御用の配列
+    private int[] pumpAddresses = new int[6] { 0, 1, 2, 3, 4, 5 };
+    private int[] placeResetValues = new int[6] { 0, 0, 0, 0, 0, 0 };
+    private int[] initialSpeedValues = new int[6] { 900, 900, 900, 900, 900, 900 };
+    private int[] gradientValues = new int[6] { 7, 7, 7, 7, 7, 7 };
+    private int[] maxSpeedValues = new int[6] { 1400, 1400, 1400, 1400, 1400, 1400 };
+    private int[] moveUpValues = new int[6] { 3000, 3000, 3000, 3000, 3000, 3000 };
+    private int[] moveDownValues = new int[6] { 3000, 3000, 3000, 3000, 3000, 3000 };
+    private int[] loop1Values = new int[6] { 1, 1, 1, 1, 1, 1 };
+    private int[] loop2Values = new int[6] { 1, 1, 1, 1, 1, 1 };
+    private string[] parameterQueries = new string[6] { "?", "?", "?", "?", "?", "?" };
+    private string[] pumpResponses = new string[6] { "", "", "", "", "", "" };
+
+    // 定期ログ制御
+    private int logInterval = 10;
+    private bool isLogging = false;
+    private Timer? logTimer;
+    private int currentPumpIndex = 0;
+
+    protected override void OnInitialized()
+    {
+        availablePorts = SerialPortService.GetAvailablePorts();
+        if (availablePorts.Count > 0)
+        {
+            selectedPort = availablePorts[0];
+        }
+    }
+
+    private void OpenPort()
+    {
+        if (!string.IsNullOrEmpty(selectedPort))
+        {
+            SerialPortService.OpenPort(selectedPort);
+            StateHasChanged();
+        }
+    }
+
+    private void ClosePort()
+    {
+        SerialPortService.ClosePort();
+        StateHasChanged();
+    }
+
+    private async Task SendPumpCommand(int pumpIndex, string command, bool expectsResponse = false)
+    {
+        if (!SerialPortService.IsOpen)
+        {
+            pumpResponses[pumpIndex] = "エラー: ポートが開いていません";
+            StateHasChanged();
+            return;
+        }
+
+        try
+        {
+            byte address = (byte)(0x31 + pumpAddresses[pumpIndex]);
+            using var cts = new CancellationTokenSource(5000); // 5秒タイムアウト
+            
+            bool success = await PumpController.SendCommandAsync(command, address, cts.Token, expectsResponse);
+            
+            if (success)
+            {
+                pumpResponses[pumpIndex] = PumpController.Payload ?? "（応答なし）";
+            }
+            else
+            {
+                pumpResponses[pumpIndex] = "送信失敗";
+            }
+        }
+        catch (Exception ex)
+        {
+            pumpResponses[pumpIndex] = $"エラー: {ex.Message}";
+        }
+        
+        StateHasChanged();
+    }
+
+    private async Task InitializePump(int pumpIndex)
+    {
+        await SendPumpCommand(pumpIndex, "ZR");
+    }
+
+    private async Task PlaceResetPump(int pumpIndex)
+    {
+        string command = $"A{placeResetValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task SetInitialSpeed(int pumpIndex)
+    {
+        string command = $"v{initialSpeedValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task SetGradient(int pumpIndex)
+    {
+        string command = $"v{gradientValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task SetMaxSpeed(int pumpIndex)
+    {
+        string command = $"V{maxSpeedValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task MoveUpPump(int pumpIndex)
+    {
+        string command = $"D{moveUpValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task MoveDownPump(int pumpIndex)
+    {
+        string command = $"P{moveDownValues[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task LoopOperation(int pumpIndex)
+    {
+        string command = $"ggP{moveDownValues[pumpIndex]}D{moveUpValues[pumpIndex]}G{loop1Values[pumpIndex]}G{loop2Values[pumpIndex]}R";
+        await SendPumpCommand(pumpIndex, command);
+    }
+
+    private async Task StopPump(int pumpIndex)
+    {
+        await SendPumpCommand(pumpIndex, "TR");
+    }
+
+    private async Task GetStatus(int pumpIndex)
+    {
+        await SendPumpCommand(pumpIndex, "QR", true);
+    }
+
+    private async Task QueryParameter(int pumpIndex)
+    {
+        await SendPumpCommand(pumpIndex, parameterQueries[pumpIndex], true);
+    }
+
+    private void ToggleLogging()
+    {
+        if (isLogging)
+        {
+            StopLogging();
+        }
+        else
+        {
+            StartLogging();
+        }
+    }
+
+    private void StartLogging()
+    {
+        if (!SerialPortService.IsOpen)
+        {
+            return;
+        }
+
+        isLogging = true;
+        currentPumpIndex = 0;
+        logTimer = new Timer(async _ => await LogTimerCallback(), null, 0, logInterval * 1000);
+        StateHasChanged();
+    }
+
+    private void StopLogging()
+    {
+        isLogging = false;
+        logTimer?.Dispose();
+        logTimer = null;
+        currentPumpIndex = 0;
+        StateHasChanged();
+    }
+
+    private async Task LogTimerCallback()
+    {
+        if (!isLogging || !SerialPortService.IsOpen)
+        {
+            StopLogging();
+            return;
+        }
+
+        if (currentPumpIndex < 6)
+        {
+            await GetStatus(currentPumpIndex);
+            currentPumpIndex++;
+        }
+        else
+        {
+            currentPumpIndex = 0;
+        }
+    }
+
+    public void Dispose()
+    {
+        logTimer?.Dispose();
+    }
+}

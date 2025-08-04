@@ -1,0 +1,5 @@
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.GeneratedMSBuildEditorConfig.editorconfig
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.AssemblyInfoInputs.cache
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.AssemblyInfo.cs
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.csproj.CoreCompileInputs.cache
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.MvcApplicationPartsAssemblyInfo.cache
