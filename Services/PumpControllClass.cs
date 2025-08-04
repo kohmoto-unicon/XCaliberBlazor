@@ -13,9 +13,9 @@ namespace XCaliberBlazor.Services
     {
         private readonly ISerialPortService _serialPortService;
         private readonly ILogService _logService;
-        private TaskCompletionSource<byte[]> tcs;
+        private TaskCompletionSource<byte[]>? tcs;
         private readonly object lockObj = new();
-        private List<byte> receiveBuffer = new();
+        private readonly List<byte> receiveBuffer = [];
 
         public int PumpNumber { get; set; } = 0;
         public int Address { get; set; } = 0;
@@ -30,7 +30,7 @@ namespace XCaliberBlazor.Services
 
         public string Payload { get; set; } = "";
         public Func<string, Task> DebugLogCallback = text => Task.CompletedTask;
-        public static bool DT_Mode = false;
+        public static bool DT_Mode { get; set; } = false;
 
         public enum PumpStatus
         {
@@ -143,8 +143,8 @@ namespace XCaliberBlazor.Services
                 }
 
                 // 実際のシリアル通信で送信
-                bool writeSuccess = _serialPortService.Write(sendData);
-                if (!writeSuccess)
+                bool writeSuccess2 = _serialPortService.Write(sendData);
+                if (!writeSuccess2)
                 {
                     lock (lockObj)
                     {
