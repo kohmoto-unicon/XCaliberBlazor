@@ -39,9 +39,8 @@ namespace XCaliberBlazor.Services
             Error,
         }
 
-        public PumpController(ISerialPortService serialPortService, ILogService logService)
+        public PumpController(ILogService logService)
         {
-            _serialPortService = serialPortService;
             _logService = logService;
         }
 
@@ -115,11 +114,11 @@ namespace XCaliberBlazor.Services
             // 必要なら移動中の停止やエラーコマンド送信を追加
         }
 
-        public async Task<bool> SendCommandAsync(string command, byte address, CancellationToken token, bool expectsResponse)
+        public async Task<bool> SendCommandAsync(string command, byte address, CancellationToken token, bool expectsResponse, ISerialPortService serialPortService)
         {
             try
             {
-                if (!_serialPortService.IsOpen)
+                if (!serialPortService.IsOpen)
                     return false;
 
                 Payload = string.Empty;
@@ -131,7 +130,7 @@ namespace XCaliberBlazor.Services
                 if (!expectsResponse)
                 {
                     // 実際のシリアル通信で送信
-                    bool writeSuccess = _serialPortService.Write(sendData);
+                    bool writeSuccess = serialPortService.Write(sendData);
                     _logService?.AddLog("送信", DateTime.Now, sendData, command);
                     return writeSuccess;
                 }
@@ -143,7 +142,7 @@ namespace XCaliberBlazor.Services
                 }
 
                 // 実際のシリアル通信で送信
-                bool writeSuccess2 = _serialPortService.Write(sendData);
+                bool writeSuccess2 = serialPortService.Write(sendData);
                 if (!writeSuccess2)
                 {
                     lock (lockObj)

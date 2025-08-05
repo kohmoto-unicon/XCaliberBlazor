@@ -5,12 +5,10 @@ namespace XCaliberBlazor.Services
     public class SerialPortService : ISerialPortService
     {
         private SerialPort? _serialPort;
-        private readonly PumpController _pumpController;
         private Timer? _readTimer;
 
-        public SerialPortService(PumpController pumpController)
+        public SerialPortService()
         {
-            _pumpController = pumpController;
         }
 
         public List<string> GetAvailablePorts() => SerialPort.GetPortNames().ToList();
@@ -103,8 +101,7 @@ namespace XCaliberBlazor.Services
 
         private void StartReadTimer()
         {
-            _readTimer?.Dispose();
-            _readTimer = new Timer(ReadDataCallback, null, 0, 100); // 100ms間隔でチェック
+            _readTimer = new Timer(ReadDataCallback, null, 100, 100);
         }
 
         private void StopReadTimer()
@@ -120,7 +117,9 @@ namespace XCaliberBlazor.Services
                 var data = Read();
                 if (data != null && data.Length > 0)
                 {
-                    _pumpController.ProcessReceivedData(data);
+                    // データを受信した場合の処理
+                    // PumpControllerへの通知は別途実装
+                    Console.WriteLine($"受信データ: {string.Join(" ", data.Select(b => $"0x{b:X2}"))}");
                 }
             }
             catch (Exception ex)
@@ -129,4 +128,4 @@ namespace XCaliberBlazor.Services
             }
         }
     }
-}
+} 

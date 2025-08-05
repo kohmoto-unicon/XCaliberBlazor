@@ -13,7 +13,7 @@
   "ProjectWorkspaceState": {
     "TagHelpers": [
       {
-        "HashCode": 580716532,
+        "HashCode": 564997238,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.App",
         "AssemblyName": "XCaliberBlazor",
@@ -31,7 +31,7 @@
         }
       },
       {
-        "HashCode": -1109065008,
+        "HashCode": -1543040644,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.App",
         "AssemblyName": "XCaliberBlazor",
@@ -50,7 +50,7 @@
         }
       },
       {
-        "HashCode": 276950949,
+        "HashCode": -1753508601,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Counter",
         "AssemblyName": "XCaliberBlazor",
@@ -68,7 +68,7 @@
         }
       },
       {
-        "HashCode": -1958060568,
+        "HashCode": 967958869,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Counter",
         "AssemblyName": "XCaliberBlazor",
@@ -87,7 +87,7 @@
         }
       },
       {
-        "HashCode": -1071573099,
+        "HashCode": -1011128565,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Error",
         "AssemblyName": "XCaliberBlazor",
@@ -105,7 +105,7 @@
         }
       },
       {
-        "HashCode": 198100437,
+        "HashCode": -345063549,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Error",
         "AssemblyName": "XCaliberBlazor",
@@ -124,7 +124,7 @@
         }
       },
       {
-        "HashCode": 1981790218,
+        "HashCode": 264661349,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Home",
         "AssemblyName": "XCaliberBlazor",
@@ -142,7 +142,7 @@
         }
       },
       {
-        "HashCode": -1290108766,
+        "HashCode": -1823829020,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Home",
         "AssemblyName": "XCaliberBlazor",
@@ -161,7 +161,7 @@
         }
       },
       {
-        "HashCode": 1728447773,
+        "HashCode": 1382715077,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Weather",
         "AssemblyName": "XCaliberBlazor",
@@ -179,7 +179,7 @@
         }
       },
       {
-        "HashCode": -92165385,
+        "HashCode": 1053220706,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Pages.Weather",
         "AssemblyName": "XCaliberBlazor",
@@ -198,7 +198,7 @@
         }
       },
       {
-        "HashCode": 1816155310,
+        "HashCode": 1865329965,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Routes",
         "AssemblyName": "XCaliberBlazor",
@@ -216,7 +216,7 @@
         }
       },
       {
-        "HashCode": 1521714035,
+        "HashCode": 1227725097,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Routes",
         "AssemblyName": "XCaliberBlazor",
@@ -235,7 +235,7 @@
         }
       },
       {
-        "HashCode": -1403042663,
+        "HashCode": -305456914,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Layout.MainLayout",
         "AssemblyName": "XCaliberBlazor",
@@ -266,7 +266,7 @@
         }
       },
       {
-        "HashCode": 1733336092,
+        "HashCode": 466454674,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Layout.MainLayout",
         "AssemblyName": "XCaliberBlazor",
@@ -298,7 +298,7 @@
         }
       },
       {
-        "HashCode": -749878263,
+        "HashCode": -1897316096,
         "Kind": "Components.ChildContent",
         "Name": "XCaliberBlazor.Components.Layout.MainLayout.Body",
         "AssemblyName": "XCaliberBlazor",
@@ -319,7 +319,7 @@
         }
       },
       {
-        "HashCode": 1410859539,
+        "HashCode": -794899237,
         "Kind": "Components.ChildContent",
         "Name": "XCaliberBlazor.Components.Layout.MainLayout.Body",
         "AssemblyName": "XCaliberBlazor",
@@ -341,7 +341,7 @@
         }
       },
       {
-        "HashCode": 1400360375,
+        "HashCode": -626336892,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Layout.NavMenu",
         "AssemblyName": "XCaliberBlazor",
@@ -359,7 +359,7 @@
         }
       },
       {
-        "HashCode": -1326686022,
+        "HashCode": -1771562496,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Components.Layout.NavMenu",
         "AssemblyName": "XCaliberBlazor",
@@ -378,44 +378,7 @@
         }
       },
       {
-        "HashCode": -1212050313,
-        "Kind": "Components.Component",
-        "Name": "XCaliberBlazor.Pages.PumpControl",
-        "AssemblyName": "XCaliberBlazor",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "PumpControl"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "XCaliberBlazor.Pages.PumpControl",
-          "Common.TypeNameIdentifier": "PumpControl",
-          "Common.TypeNamespace": "XCaliberBlazor.Pages",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": 252285643,
-        "Kind": "Components.Component",
-        "Name": "XCaliberBlazor.Pages.PumpControl",
-        "AssemblyName": "XCaliberBlazor",
-        "CaseSensitive": true,
-        "TagMatchingRules": [
-          {
-            "TagName": "XCaliberBlazor.Pages.PumpControl"
-          }
-        ],
-        "Metadata": {
-          "Common.TypeName": "XCaliberBlazor.Pages.PumpControl",
-          "Common.TypeNameIdentifier": "PumpControl",
-          "Common.TypeNamespace": "XCaliberBlazor.Pages",
-          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
-          "Runtime.Name": "Components.IComponent"
-        }
-      },
-      {
-        "HashCode": -1477118366,
+        "HashCode": 1273493022,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Pages.LogView",
         "AssemblyName": "XCaliberBlazor",
@@ -433,7 +396,7 @@
         }
       },
       {
-        "HashCode": -959904728,
+        "HashCode": -2028772420,
         "Kind": "Components.Component",
         "Name": "XCaliberBlazor.Pages.LogView",
         "AssemblyName": "XCaliberBlazor",
@@ -452,7 +415,44 @@
         }
       },
       {
-        "HashCode": 1623782604,
+        "HashCode": 1207845275,
+        "Kind": "Components.Component",
+        "Name": "XCaliberBlazor.Pages.PumpControl",
+        "AssemblyName": "XCaliberBlazor",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "PumpControl"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "XCaliberBlazor.Pages.PumpControl",
+          "Common.TypeNameIdentifier": "PumpControl",
+          "Common.TypeNamespace": "XCaliberBlazor.Pages",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -1421138309,
+        "Kind": "Components.Component",
+        "Name": "XCaliberBlazor.Pages.PumpControl",
+        "AssemblyName": "XCaliberBlazor",
+        "CaseSensitive": true,
+        "TagMatchingRules": [
+          {
+            "TagName": "XCaliberBlazor.Pages.PumpControl"
+          }
+        ],
+        "Metadata": {
+          "Common.TypeName": "XCaliberBlazor.Pages.PumpControl",
+          "Common.TypeNameIdentifier": "PumpControl",
+          "Common.TypeNamespace": "XCaliberBlazor.Pages",
+          "Components.NameMatch": "Components.FullyQualifiedNameMatch",
+          "Runtime.Name": "Components.IComponent"
+        }
+      },
+      {
+        "HashCode": -959079038,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -536,7 +536,7 @@
         }
       },
       {
-        "HashCode": -434099797,
+        "HashCode": -568349159,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -621,7 +621,7 @@
         }
       },
       {
-        "HashCode": -754292403,
+        "HashCode": 1023949114,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -654,7 +654,7 @@
         }
       },
       {
-        "HashCode": -1409933594,
+        "HashCode": -2126158067,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -688,7 +688,7 @@
         }
       },
       {
-        "HashCode": -1432652594,
+        "HashCode": 1424825830,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -709,7 +709,7 @@
         }
       },
       {
-        "HashCode": -209266131,
+        "HashCode": -893165686,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeRouteView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -731,7 +731,7 @@
         }
       },
       {
-        "HashCode": 143204122,
+        "HashCode": 1636045690,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -836,7 +836,7 @@
         }
       },
       {
-        "HashCode": -45663559,
+        "HashCode": -787892498,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -942,7 +942,7 @@
         }
       },
       {
-        "HashCode": 1988527301,
+        "HashCode": -1985968657,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -975,7 +975,7 @@
         }
       },
       {
-        "HashCode": -1764778177,
+        "HashCode": -194565326,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1009,7 +1009,7 @@
         }
       },
       {
-        "HashCode": 804660017,
+        "HashCode": 426995024,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1042,7 +1042,7 @@
         }
       },
       {
-        "HashCode": 1513047114,
+        "HashCode": -417754518,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.NotAuthorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1076,7 +1076,7 @@
         }
       },
       {
-        "HashCode": -1700830234,
+        "HashCode": -994088501,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1109,7 +1109,7 @@
         }
       },
       {
-        "HashCode": 1623514972,
+        "HashCode": 761871033,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorized",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1143,7 +1143,7 @@
         }
       },
       {
-        "HashCode": -38660376,
+        "HashCode": 1559371638,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1164,7 +1164,7 @@
         }
       },
       {
-        "HashCode": -1410971128,
+        "HashCode": 1758467888,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.AuthorizeView.Authorizing",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1186,7 +1186,7 @@
         }
       },
       {
-        "HashCode": 147204641,
+        "HashCode": 917753457,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1217,7 +1217,7 @@
         }
       },
       {
-        "HashCode": 1877793847,
+        "HashCode": 1866731123,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1249,7 +1249,7 @@
         }
       },
       {
-        "HashCode": -255628339,
+        "HashCode": 1159091422,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1270,7 +1270,7 @@
         }
       },
       {
-        "HashCode": -1752950452,
+        "HashCode": -908670437,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Authorization.CascadingAuthenticationState.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Authorization",
@@ -1292,7 +1292,7 @@
         }
       },
       {
-        "HashCode": 620724970,
+        "HashCode": -718157163,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1367,7 +1367,7 @@
         }
       },
       {
-        "HashCode": -108253002,
+        "HashCode": 1975010441,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1443,7 +1443,7 @@
         }
       },
       {
-        "HashCode": 691021070,
+        "HashCode": 144383318,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1464,7 +1464,7 @@
         }
       },
       {
-        "HashCode": -1854218189,
+        "HashCode": 1934266992,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.CascadingValue<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1486,7 +1486,7 @@
         }
       },
       {
-        "HashCode": -322691003,
+        "HashCode": 1283854826,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.DynamicComponent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1528,7 +1528,7 @@
         }
       },
       {
-        "HashCode": 1195802498,
+        "HashCode": -13255607,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.DynamicComponent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1571,7 +1571,7 @@
         }
       },
       {
-        "HashCode": -741671090,
+        "HashCode": 1285531732,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.LayoutView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1613,7 +1613,7 @@
         }
       },
       {
-        "HashCode": -126977022,
+        "HashCode": -1400510033,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.LayoutView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1656,7 +1656,7 @@
         }
       },
       {
-        "HashCode": -42925388,
+        "HashCode": 1643528348,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.LayoutView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1677,7 +1677,7 @@
         }
       },
       {
-        "HashCode": 1346474474,
+        "HashCode": -352681419,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.LayoutView.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1699,7 +1699,7 @@
         }
       },
       {
-        "HashCode": 775788403,
+        "HashCode": 712142386,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.RouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1741,7 +1741,7 @@
         }
       },
       {
-        "HashCode": 1443858614,
+        "HashCode": 1343738162,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.RouteView",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1784,7 +1784,7 @@
         }
       },
       {
-        "HashCode": -1845245608,
+        "HashCode": -880508455,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1891,7 +1891,7 @@
         }
       },
       {
-        "HashCode": -481033396,
+        "HashCode": 1189203004,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -1999,7 +1999,7 @@
         }
       },
       {
-        "HashCode": 1200048943,
+        "HashCode": -1527405965,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.NotFound",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2020,7 +2020,7 @@
         }
       },
       {
-        "HashCode": -1928593684,
+        "HashCode": -91537485,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.NotFound",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2042,7 +2042,7 @@
         }
       },
       {
-        "HashCode": -414944068,
+        "HashCode": -1147397494,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Found",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2075,7 +2075,7 @@
         }
       },
       {
-        "HashCode": 1698361323,
+        "HashCode": 1797484993,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Found",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2109,7 +2109,7 @@
         }
       },
       {
-        "HashCode": -644965313,
+        "HashCode": 611731853,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Navigating",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2130,7 +2130,7 @@
         }
       },
       {
-        "HashCode": -1868459805,
+        "HashCode": -1986064525,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.Router.Navigating",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2152,7 +2152,7 @@
         }
       },
       {
-        "HashCode": -642901212,
+        "HashCode": -751815779,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2204,7 +2204,7 @@
         }
       },
       {
-        "HashCode": 888981311,
+        "HashCode": 63400072,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2257,7 +2257,7 @@
         }
       },
       {
-        "HashCode": -2104257225,
+        "HashCode": 1819312722,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2278,7 +2278,7 @@
         }
       },
       {
-        "HashCode": -315644388,
+        "HashCode": 1354844072,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2300,7 +2300,7 @@
         }
       },
       {
-        "HashCode": 168970718,
+        "HashCode": 1065643752,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2341,7 +2341,7 @@
         }
       },
       {
-        "HashCode": 66081394,
+        "HashCode": 2018013560,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Sections.SectionOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -2383,7 +2383,7 @@
         }
       },
       {
-        "HashCode": 730741746,
+        "HashCode": 1423219883,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.DataAnnotationsValidator",
         "AssemblyName": "Microsoft.AspNetCore.Components.Forms",
@@ -2402,7 +2402,7 @@
         }
       },
       {
-        "HashCode": 988193749,
+        "HashCode": -1935687374,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.DataAnnotationsValidator",
         "AssemblyName": "Microsoft.AspNetCore.Components.Forms",
@@ -2422,7 +2422,7 @@
         }
       },
       {
-        "HashCode": 970036847,
+        "HashCode": 889270625,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.AntiforgeryToken",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2441,7 +2441,7 @@
         }
       },
       {
-        "HashCode": -1544920720,
+        "HashCode": -1195688915,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.AntiforgeryToken",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2461,7 +2461,7 @@
         }
       },
       {
-        "HashCode": -1628021637,
+        "HashCode": 1169904780,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2586,7 +2586,7 @@
         }
       },
       {
-        "HashCode": 366066499,
+        "HashCode": 1795563628,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2712,7 +2712,7 @@
         }
       },
       {
-        "HashCode": -116885700,
+        "HashCode": -552738638,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2745,7 +2745,7 @@
         }
       },
       {
-        "HashCode": 1500540091,
+        "HashCode": 1960059123,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.EditForm.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2779,7 +2779,7 @@
         }
       },
       {
-        "HashCode": -146838210,
+        "HashCode": -1049754197,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2851,7 +2851,7 @@
         }
       },
       {
-        "HashCode": -2006024388,
+        "HashCode": 1050504528,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -2924,7 +2924,7 @@
         }
       },
       {
-        "HashCode": -1112135645,
+        "HashCode": 4374144,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3032,7 +3032,7 @@
         }
       },
       {
-        "HashCode": 1313181285,
+        "HashCode": -663005015,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3141,7 +3141,7 @@
         }
       },
       {
-        "HashCode": -816800829,
+        "HashCode": 1560354569,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputFile",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3183,7 +3183,7 @@
         }
       },
       {
-        "HashCode": 1053734776,
+        "HashCode": 306876161,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputFile",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3226,7 +3226,7 @@
         }
       },
       {
-        "HashCode": 1670047495,
+        "HashCode": 1383485153,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3323,7 +3323,7 @@
         }
       },
       {
-        "HashCode": -1784010346,
+        "HashCode": 213964387,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3421,7 +3421,7 @@
         }
       },
       {
-        "HashCode": -326216978,
+        "HashCode": 1675188369,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadio<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3485,7 +3485,7 @@
         }
       },
       {
-        "HashCode": -574383167,
+        "HashCode": 703489218,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadio<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3550,7 +3550,7 @@
         }
       },
       {
-        "HashCode": 1836534618,
+        "HashCode": 614907109,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3658,7 +3658,7 @@
         }
       },
       {
-        "HashCode": -2052179562,
+        "HashCode": -410666910,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3767,7 +3767,7 @@
         }
       },
       {
-        "HashCode": -2121002140,
+        "HashCode": -1055955070,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3788,7 +3788,7 @@
         }
       },
       {
-        "HashCode": -1979484840,
+        "HashCode": -208049188,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3810,7 +3810,7 @@
         }
       },
       {
-        "HashCode": -84454197,
+        "HashCode": 372402040,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -3908,7 +3908,7 @@
         }
       },
       {
-        "HashCode": -846598927,
+        "HashCode": -1695516661,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4007,7 +4007,7 @@
         }
       },
       {
-        "HashCode": -2109768533,
+        "HashCode": -805809965,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4028,7 +4028,7 @@
         }
       },
       {
-        "HashCode": -1736779173,
+        "HashCode": -931835998,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4050,7 +4050,7 @@
         }
       },
       {
-        "HashCode": 1644307613,
+        "HashCode": 1069600807,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4122,7 +4122,7 @@
         }
       },
       {
-        "HashCode": 1455364951,
+        "HashCode": -1102372232,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4195,7 +4195,7 @@
         }
       },
       {
-        "HashCode": -796526988,
+        "HashCode": -1132843029,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4267,7 +4267,7 @@
         }
       },
       {
-        "HashCode": -377458397,
+        "HashCode": -2031245057,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4340,7 +4340,7 @@
         }
       },
       {
-        "HashCode": 70600962,
+        "HashCode": 481103922,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4393,7 +4393,7 @@
         }
       },
       {
-        "HashCode": 435015265,
+        "HashCode": 276277350,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4447,7 +4447,7 @@
         }
       },
       {
-        "HashCode": -2112609557,
+        "HashCode": 395543768,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4480,7 +4480,7 @@
         }
       },
       {
-        "HashCode": -899272341,
+        "HashCode": -838036858,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Forms.FormMappingScope.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4514,7 +4514,7 @@
         }
       },
       {
-        "HashCode": -1086888128,
+        "HashCode": -1559648713,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationMessage<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4568,7 +4568,7 @@
         }
       },
       {
-        "HashCode": 589929305,
+        "HashCode": -1208398959,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationMessage<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4623,7 +4623,7 @@
         }
       },
       {
-        "HashCode": 1065576598,
+        "HashCode": 1681395898,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationSummary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4664,7 +4664,7 @@
         }
       },
       {
-        "HashCode": -460696691,
+        "HashCode": -22942910,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Forms.ValidationSummary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4706,7 +4706,7 @@
         }
       },
       {
-        "HashCode": 1280429074,
+        "HashCode": 177734131,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4747,7 +4747,7 @@
         }
       },
       {
-        "HashCode": 283662886,
+        "HashCode": -1004763364,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4789,7 +4789,7 @@
         }
       },
       {
-        "HashCode": -500659713,
+        "HashCode": -601898094,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavigationLock",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4831,7 +4831,7 @@
         }
       },
       {
-        "HashCode": -1917651582,
+        "HashCode": 2075209724,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavigationLock",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4874,7 +4874,7 @@
         }
       },
       {
-        "HashCode": -11683354,
+        "HashCode": 2140305994,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -4937,7 +4937,7 @@
         }
       },
       {
-        "HashCode": -1706731899,
+        "HashCode": 1181947080,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5001,7 +5001,7 @@
         }
       },
       {
-        "HashCode": 374873984,
+        "HashCode": 477550434,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5022,7 +5022,7 @@
         }
       },
       {
-        "HashCode": -1186751357,
+        "HashCode": 21067144,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Routing.NavLink.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5044,7 +5044,7 @@
         }
       },
       {
-        "HashCode": 615811714,
+        "HashCode": -654233335,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5076,7 +5076,7 @@
         }
       },
       {
-        "HashCode": -564215901,
+        "HashCode": -1505054558,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5109,7 +5109,7 @@
         }
       },
       {
-        "HashCode": -1693768288,
+        "HashCode": 1960159350,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5130,7 +5130,7 @@
         }
       },
       {
-        "HashCode": 1225747380,
+        "HashCode": -995015179,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadContent.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5152,7 +5152,7 @@
         }
       },
       {
-        "HashCode": 120095388,
+        "HashCode": 1093358511,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5171,7 +5171,7 @@
         }
       },
       {
-        "HashCode": -237621108,
+        "HashCode": -1615895022,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.HeadOutlet",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5191,7 +5191,7 @@
         }
       },
       {
-        "HashCode": 1520070232,
+        "HashCode": 543296051,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5223,7 +5223,7 @@
         }
       },
       {
-        "HashCode": -644733427,
+        "HashCode": -90000655,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5256,7 +5256,7 @@
         }
       },
       {
-        "HashCode": -1080178027,
+        "HashCode": 653518828,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5277,7 +5277,7 @@
         }
       },
       {
-        "HashCode": -1101401561,
+        "HashCode": 198311560,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.PageTitle.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5299,7 +5299,7 @@
         }
       },
       {
-        "HashCode": 355103716,
+        "HashCode": 1178417384,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5362,7 +5362,7 @@
         }
       },
       {
-        "HashCode": -1759785112,
+        "HashCode": 1687610518,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5426,7 +5426,7 @@
         }
       },
       {
-        "HashCode": -1155966678,
+        "HashCode": 328427181,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5447,7 +5447,7 @@
         }
       },
       {
-        "HashCode": 512455697,
+        "HashCode": -1750077226,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5469,7 +5469,7 @@
         }
       },
       {
-        "HashCode": -1326067079,
+        "HashCode": -1981306011,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ErrorContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5502,7 +5502,7 @@
         }
       },
       {
-        "HashCode": 1763795650,
+        "HashCode": -1697905959,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.ErrorBoundary.ErrorContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5536,7 +5536,7 @@
         }
       },
       {
-        "HashCode": 98092540,
+        "HashCode": 249572275,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5679,7 +5679,7 @@
         }
       },
       {
-        "HashCode": 810153001,
+        "HashCode": 1515548666,
         "Kind": "Components.Component",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5823,7 +5823,7 @@
         }
       },
       {
-        "HashCode": -378144661,
+        "HashCode": -821655124,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5856,7 +5856,7 @@
         }
       },
       {
-        "HashCode": 221661249,
+        "HashCode": -811872649,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ChildContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5890,7 +5890,7 @@
         }
       },
       {
-        "HashCode": 777771607,
+        "HashCode": 893612918,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ItemContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5923,7 +5923,7 @@
         }
       },
       {
-        "HashCode": -1918642633,
+        "HashCode": 1972448979,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.ItemContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5957,7 +5957,7 @@
         }
       },
       {
-        "HashCode": 2104305918,
+        "HashCode": -240863009,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.Placeholder",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -5990,7 +5990,7 @@
         }
       },
       {
-        "HashCode": 1934499130,
+        "HashCode": -2113408465,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.Placeholder",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6024,7 +6024,7 @@
         }
       },
       {
-        "HashCode": -971388327,
+        "HashCode": -1771136047,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.EmptyContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6045,7 +6045,7 @@
         }
       },
       {
-        "HashCode": 1484462563,
+        "HashCode": 1792922120,
         "Kind": "Components.ChildContent",
         "Name": "Microsoft.AspNetCore.Components.Web.Virtualization.Virtualize<TItem>.EmptyContent",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -6067,7 +6067,7 @@
         }
       },
       {
-        "HashCode": 876407212,
+        "HashCode": 2034997897,
         "Kind": "Components.EventHandler",
         "Name": "onfocus",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6150,7 +6150,7 @@
         }
       },
       {
-        "HashCode": -897084880,
+        "HashCode": -664769076,
         "Kind": "Components.EventHandler",
         "Name": "onblur",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6233,7 +6233,7 @@
         }
       },
       {
-        "HashCode": -242493424,
+        "HashCode": -1151976601,
         "Kind": "Components.EventHandler",
         "Name": "onfocusin",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6316,7 +6316,7 @@
         }
       },
       {
-        "HashCode": 150373791,
+        "HashCode": -1584349085,
         "Kind": "Components.EventHandler",
         "Name": "onfocusout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6399,7 +6399,7 @@
         }
       },
       {
-        "HashCode": -547778982,
+        "HashCode": -824578019,
         "Kind": "Components.EventHandler",
         "Name": "onmouseover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6482,7 +6482,7 @@
         }
       },
       {
-        "HashCode": 770303496,
+        "HashCode": 1661391224,
         "Kind": "Components.EventHandler",
         "Name": "onmouseout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6565,7 +6565,7 @@
         }
       },
       {
-        "HashCode": -211993205,
+        "HashCode": -813600109,
         "Kind": "Components.EventHandler",
         "Name": "onmouseleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6648,7 +6648,7 @@
         }
       },
       {
-        "HashCode": -788227472,
+        "HashCode": 83492413,
         "Kind": "Components.EventHandler",
         "Name": "onmouseenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6731,7 +6731,7 @@
         }
       },
       {
-        "HashCode": -29853837,
+        "HashCode": -1109612581,
         "Kind": "Components.EventHandler",
         "Name": "onmousemove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6814,7 +6814,7 @@
         }
       },
       {
-        "HashCode": -788450350,
+        "HashCode": -332241544,
         "Kind": "Components.EventHandler",
         "Name": "onmousedown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6897,7 +6897,7 @@
         }
       },
       {
-        "HashCode": 1069464189,
+        "HashCode": 2062498146,
         "Kind": "Components.EventHandler",
         "Name": "onmouseup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -6980,7 +6980,7 @@
         }
       },
       {
-        "HashCode": 191298911,
+        "HashCode": 1037928885,
         "Kind": "Components.EventHandler",
         "Name": "onclick",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7063,7 +7063,7 @@
         }
       },
       {
-        "HashCode": -665298176,
+        "HashCode": -499887635,
         "Kind": "Components.EventHandler",
         "Name": "ondblclick",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7146,7 +7146,7 @@
         }
       },
       {
-        "HashCode": 873955817,
+        "HashCode": 849026237,
         "Kind": "Components.EventHandler",
         "Name": "onwheel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7229,7 +7229,7 @@
         }
       },
       {
-        "HashCode": 2031332656,
+        "HashCode": 1628057342,
         "Kind": "Components.EventHandler",
         "Name": "onmousewheel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7312,7 +7312,7 @@
         }
       },
       {
-        "HashCode": -1068602494,
+        "HashCode": -1879612607,
         "Kind": "Components.EventHandler",
         "Name": "oncontextmenu",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7395,7 +7395,7 @@
         }
       },
       {
-        "HashCode": 633693190,
+        "HashCode": -1220943626,
         "Kind": "Components.EventHandler",
         "Name": "ondrag",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7478,7 +7478,7 @@
         }
       },
       {
-        "HashCode": 1552171240,
+        "HashCode": -52066506,
         "Kind": "Components.EventHandler",
         "Name": "ondragend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7561,7 +7561,7 @@
         }
       },
       {
-        "HashCode": -501165632,
+        "HashCode": -1534134946,
         "Kind": "Components.EventHandler",
         "Name": "ondragenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7644,7 +7644,7 @@
         }
       },
       {
-        "HashCode": -350075029,
+        "HashCode": 1902250343,
         "Kind": "Components.EventHandler",
         "Name": "ondragleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7727,7 +7727,7 @@
         }
       },
       {
-        "HashCode": -1553785359,
+        "HashCode": 41770980,
         "Kind": "Components.EventHandler",
         "Name": "ondragover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7810,7 +7810,7 @@
         }
       },
       {
-        "HashCode": 1221605233,
+        "HashCode": -434014611,
         "Kind": "Components.EventHandler",
         "Name": "ondragstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7893,7 +7893,7 @@
         }
       },
       {
-        "HashCode": 2026415353,
+        "HashCode": 1010941597,
         "Kind": "Components.EventHandler",
         "Name": "ondrop",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -7976,7 +7976,7 @@
         }
       },
       {
-        "HashCode": -1618048898,
+        "HashCode": 1620792172,
         "Kind": "Components.EventHandler",
         "Name": "onkeydown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8059,7 +8059,7 @@
         }
       },
       {
-        "HashCode": -1505378080,
+        "HashCode": 848854828,
         "Kind": "Components.EventHandler",
         "Name": "onkeyup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8142,7 +8142,7 @@
         }
       },
       {
-        "HashCode": -907656028,
+        "HashCode": -1664973062,
         "Kind": "Components.EventHandler",
         "Name": "onkeypress",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8225,7 +8225,7 @@
         }
       },
       {
-        "HashCode": -1159873013,
+        "HashCode": -589714190,
         "Kind": "Components.EventHandler",
         "Name": "onchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8308,7 +8308,7 @@
         }
       },
       {
-        "HashCode": -1858525215,
+        "HashCode": -561517681,
         "Kind": "Components.EventHandler",
         "Name": "oninput",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8391,7 +8391,7 @@
         }
       },
       {
-        "HashCode": -1934914539,
+        "HashCode": 805259054,
         "Kind": "Components.EventHandler",
         "Name": "oninvalid",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8474,7 +8474,7 @@
         }
       },
       {
-        "HashCode": 1256945484,
+        "HashCode": -1503383123,
         "Kind": "Components.EventHandler",
         "Name": "onreset",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8557,7 +8557,7 @@
         }
       },
       {
-        "HashCode": -1465509053,
+        "HashCode": 338076035,
         "Kind": "Components.EventHandler",
         "Name": "onselect",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8640,7 +8640,7 @@
         }
       },
       {
-        "HashCode": -1007372634,
+        "HashCode": -2143224802,
         "Kind": "Components.EventHandler",
         "Name": "onselectstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8723,7 +8723,7 @@
         }
       },
       {
-        "HashCode": 1500475440,
+        "HashCode": 1108207716,
         "Kind": "Components.EventHandler",
         "Name": "onselectionchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8806,7 +8806,7 @@
         }
       },
       {
-        "HashCode": 59080360,
+        "HashCode": 511375148,
         "Kind": "Components.EventHandler",
         "Name": "onsubmit",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8889,7 +8889,7 @@
         }
       },
       {
-        "HashCode": -1185463122,
+        "HashCode": 284174303,
         "Kind": "Components.EventHandler",
         "Name": "onbeforecopy",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -8972,7 +8972,7 @@
         }
       },
       {
-        "HashCode": 518475084,
+        "HashCode": 1877140977,
         "Kind": "Components.EventHandler",
         "Name": "onbeforecut",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9055,7 +9055,7 @@
         }
       },
       {
-        "HashCode": -636219659,
+        "HashCode": -1138729671,
         "Kind": "Components.EventHandler",
         "Name": "onbeforepaste",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9138,7 +9138,7 @@
         }
       },
       {
-        "HashCode": -155996994,
+        "HashCode": -1948888281,
         "Kind": "Components.EventHandler",
         "Name": "oncopy",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9221,7 +9221,7 @@
         }
       },
       {
-        "HashCode": -1940649118,
+        "HashCode": 410135411,
         "Kind": "Components.EventHandler",
         "Name": "oncut",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9304,7 +9304,7 @@
         }
       },
       {
-        "HashCode": 2144051509,
+        "HashCode": 669195827,
         "Kind": "Components.EventHandler",
         "Name": "onpaste",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9387,7 +9387,7 @@
         }
       },
       {
-        "HashCode": 337060457,
+        "HashCode": -842951523,
         "Kind": "Components.EventHandler",
         "Name": "ontouchcancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9470,7 +9470,7 @@
         }
       },
       {
-        "HashCode": 1501768173,
+        "HashCode": 285066796,
         "Kind": "Components.EventHandler",
         "Name": "ontouchend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9553,7 +9553,7 @@
         }
       },
       {
-        "HashCode": 1426534945,
+        "HashCode": -1298291032,
         "Kind": "Components.EventHandler",
         "Name": "ontouchmove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9636,7 +9636,7 @@
         }
       },
       {
-        "HashCode": -2129136061,
+        "HashCode": 838292246,
         "Kind": "Components.EventHandler",
         "Name": "ontouchstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9719,7 +9719,7 @@
         }
       },
       {
-        "HashCode": -1045300154,
+        "HashCode": 230680510,
         "Kind": "Components.EventHandler",
         "Name": "ontouchenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9802,7 +9802,7 @@
         }
       },
       {
-        "HashCode": -2087074504,
+        "HashCode": -1352504772,
         "Kind": "Components.EventHandler",
         "Name": "ontouchleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9885,7 +9885,7 @@
         }
       },
       {
-        "HashCode": -1685403326,
+        "HashCode": -1870787812,
         "Kind": "Components.EventHandler",
         "Name": "ongotpointercapture",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -9968,7 +9968,7 @@
         }
       },
       {
-        "HashCode": 102867627,
+        "HashCode": -1161073054,
         "Kind": "Components.EventHandler",
         "Name": "onlostpointercapture",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10051,7 +10051,7 @@
         }
       },
       {
-        "HashCode": 1678048927,
+        "HashCode": 1134129817,
         "Kind": "Components.EventHandler",
         "Name": "onpointercancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10134,7 +10134,7 @@
         }
       },
       {
-        "HashCode": -582784360,
+        "HashCode": 1528228187,
         "Kind": "Components.EventHandler",
         "Name": "onpointerdown",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10217,7 +10217,7 @@
         }
       },
       {
-        "HashCode": 990230105,
+        "HashCode": -2125952822,
         "Kind": "Components.EventHandler",
         "Name": "onpointerenter",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10300,7 +10300,7 @@
         }
       },
       {
-        "HashCode": -24681130,
+        "HashCode": -1599707808,
         "Kind": "Components.EventHandler",
         "Name": "onpointerleave",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10383,7 +10383,7 @@
         }
       },
       {
-        "HashCode": 442047469,
+        "HashCode": -547068434,
         "Kind": "Components.EventHandler",
         "Name": "onpointermove",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10466,7 +10466,7 @@
         }
       },
       {
-        "HashCode": -890358027,
+        "HashCode": 701395895,
         "Kind": "Components.EventHandler",
         "Name": "onpointerout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10549,7 +10549,7 @@
         }
       },
       {
-        "HashCode": 1226870584,
+        "HashCode": -1149022020,
         "Kind": "Components.EventHandler",
         "Name": "onpointerover",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10632,7 +10632,7 @@
         }
       },
       {
-        "HashCode": 495480534,
+        "HashCode": -2041895348,
         "Kind": "Components.EventHandler",
         "Name": "onpointerup",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10715,7 +10715,7 @@
         }
       },
       {
-        "HashCode": -330916925,
+        "HashCode": 310881553,
         "Kind": "Components.EventHandler",
         "Name": "oncanplay",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10798,7 +10798,7 @@
         }
       },
       {
-        "HashCode": 1578266208,
+        "HashCode": -558256815,
         "Kind": "Components.EventHandler",
         "Name": "oncanplaythrough",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10881,7 +10881,7 @@
         }
       },
       {
-        "HashCode": 274416120,
+        "HashCode": 578644741,
         "Kind": "Components.EventHandler",
         "Name": "oncuechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -10964,7 +10964,7 @@
         }
       },
       {
-        "HashCode": -2119927710,
+        "HashCode": 857570043,
         "Kind": "Components.EventHandler",
         "Name": "ondurationchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11047,7 +11047,7 @@
         }
       },
       {
-        "HashCode": 594074406,
+        "HashCode": -1927651260,
         "Kind": "Components.EventHandler",
         "Name": "onemptied",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11130,7 +11130,7 @@
         }
       },
       {
-        "HashCode": -1589702021,
+        "HashCode": 1016038133,
         "Kind": "Components.EventHandler",
         "Name": "onpause",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11213,7 +11213,7 @@
         }
       },
       {
-        "HashCode": 799826639,
+        "HashCode": -2062910702,
         "Kind": "Components.EventHandler",
         "Name": "onplay",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11296,7 +11296,7 @@
         }
       },
       {
-        "HashCode": 221863888,
+        "HashCode": 1257545507,
         "Kind": "Components.EventHandler",
         "Name": "onplaying",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11379,7 +11379,7 @@
         }
       },
       {
-        "HashCode": -573766623,
+        "HashCode": 466501454,
         "Kind": "Components.EventHandler",
         "Name": "onratechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11462,7 +11462,7 @@
         }
       },
       {
-        "HashCode": -1527926810,
+        "HashCode": -655905951,
         "Kind": "Components.EventHandler",
         "Name": "onseeked",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11545,7 +11545,7 @@
         }
       },
       {
-        "HashCode": -1675415498,
+        "HashCode": 2048353693,
         "Kind": "Components.EventHandler",
         "Name": "onseeking",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11628,7 +11628,7 @@
         }
       },
       {
-        "HashCode": -1641719843,
+        "HashCode": -151801704,
         "Kind": "Components.EventHandler",
         "Name": "onstalled",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11711,7 +11711,7 @@
         }
       },
       {
-        "HashCode": 971852151,
+        "HashCode": 1393980474,
         "Kind": "Components.EventHandler",
         "Name": "onstop",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11794,7 +11794,7 @@
         }
       },
       {
-        "HashCode": 1839918159,
+        "HashCode": -194239918,
         "Kind": "Components.EventHandler",
         "Name": "onsuspend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11877,7 +11877,7 @@
         }
       },
       {
-        "HashCode": 425990098,
+        "HashCode": 78097781,
         "Kind": "Components.EventHandler",
         "Name": "ontimeupdate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -11960,7 +11960,7 @@
         }
       },
       {
-        "HashCode": 1740723300,
+        "HashCode": 1814710338,
         "Kind": "Components.EventHandler",
         "Name": "onvolumechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12043,7 +12043,7 @@
         }
       },
       {
-        "HashCode": 1919887978,
+        "HashCode": 921081055,
         "Kind": "Components.EventHandler",
         "Name": "onwaiting",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12126,7 +12126,7 @@
         }
       },
       {
-        "HashCode": 1348184268,
+        "HashCode": 1097220665,
         "Kind": "Components.EventHandler",
         "Name": "onloadstart",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12209,7 +12209,7 @@
         }
       },
       {
-        "HashCode": 1599803776,
+        "HashCode": -987425063,
         "Kind": "Components.EventHandler",
         "Name": "ontimeout",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12292,7 +12292,7 @@
         }
       },
       {
-        "HashCode": -53630942,
+        "HashCode": -1793885865,
         "Kind": "Components.EventHandler",
         "Name": "onabort",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12375,7 +12375,7 @@
         }
       },
       {
-        "HashCode": 6707301,
+        "HashCode": 1580013415,
         "Kind": "Components.EventHandler",
         "Name": "onload",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12458,7 +12458,7 @@
         }
       },
       {
-        "HashCode": -1008577676,
+        "HashCode": 294107667,
         "Kind": "Components.EventHandler",
         "Name": "onloadend",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12541,7 +12541,7 @@
         }
       },
       {
-        "HashCode": 1756294475,
+        "HashCode": -1650042741,
         "Kind": "Components.EventHandler",
         "Name": "onprogress",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12624,7 +12624,7 @@
         }
       },
       {
-        "HashCode": -922986306,
+        "HashCode": -1747613124,
         "Kind": "Components.EventHandler",
         "Name": "onerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12707,7 +12707,7 @@
         }
       },
       {
-        "HashCode": 1428137636,
+        "HashCode": 212636868,
         "Kind": "Components.EventHandler",
         "Name": "onactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12790,7 +12790,7 @@
         }
       },
       {
-        "HashCode": 168907842,
+        "HashCode": -915745613,
         "Kind": "Components.EventHandler",
         "Name": "onbeforeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12873,7 +12873,7 @@
         }
       },
       {
-        "HashCode": 1276895141,
+        "HashCode": -1548825525,
         "Kind": "Components.EventHandler",
         "Name": "onbeforedeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -12956,7 +12956,7 @@
         }
       },
       {
-        "HashCode": -2115994372,
+        "HashCode": -2142088398,
         "Kind": "Components.EventHandler",
         "Name": "ondeactivate",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13039,7 +13039,7 @@
         }
       },
       {
-        "HashCode": 1872187977,
+        "HashCode": -1528458843,
         "Kind": "Components.EventHandler",
         "Name": "onended",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13122,7 +13122,7 @@
         }
       },
       {
-        "HashCode": 1246395678,
+        "HashCode": -1697115574,
         "Kind": "Components.EventHandler",
         "Name": "onfullscreenchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13205,7 +13205,7 @@
         }
       },
       {
-        "HashCode": -1256060609,
+        "HashCode": 1655205533,
         "Kind": "Components.EventHandler",
         "Name": "onfullscreenerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13288,7 +13288,7 @@
         }
       },
       {
-        "HashCode": 1997541279,
+        "HashCode": 1574499250,
         "Kind": "Components.EventHandler",
         "Name": "onloadeddata",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13371,7 +13371,7 @@
         }
       },
       {
-        "HashCode": 1145926405,
+        "HashCode": -37759994,
         "Kind": "Components.EventHandler",
         "Name": "onloadedmetadata",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13454,7 +13454,7 @@
         }
       },
       {
-        "HashCode": 787529185,
+        "HashCode": -432094691,
         "Kind": "Components.EventHandler",
         "Name": "onpointerlockchange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13537,7 +13537,7 @@
         }
       },
       {
-        "HashCode": 851693315,
+        "HashCode": 513912496,
         "Kind": "Components.EventHandler",
         "Name": "onpointerlockerror",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13620,7 +13620,7 @@
         }
       },
       {
-        "HashCode": -728720498,
+        "HashCode": -1354296713,
         "Kind": "Components.EventHandler",
         "Name": "onreadystatechange",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13703,7 +13703,7 @@
         }
       },
       {
-        "HashCode": -1742971110,
+        "HashCode": 56771456,
         "Kind": "Components.EventHandler",
         "Name": "onscroll",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13786,7 +13786,7 @@
         }
       },
       {
-        "HashCode": 1860198382,
+        "HashCode": -1115166335,
         "Kind": "Components.EventHandler",
         "Name": "ontoggle",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13869,7 +13869,7 @@
         }
       },
       {
-        "HashCode": 1330581867,
+        "HashCode": -494483672,
         "Kind": "Components.EventHandler",
         "Name": "oncancel",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13933,7 +13933,7 @@
         }
       },
       {
-        "HashCode": 1111300324,
+        "HashCode": -298903014,
         "Kind": "Components.EventHandler",
         "Name": "onclose",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -13997,7 +13997,7 @@
         }
       },
       {
-        "HashCode": -368490940,
+        "HashCode": 1964505561,
         "Kind": "Components.Splat",
         "Name": "Attributes",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -14036,7 +14036,7 @@
         }
       },
       {
-        "HashCode": 874758533,
+        "HashCode": -691602491,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.Razor",
@@ -14353,7 +14353,7 @@
         }
       },
       {
-        "HashCode": -732322390,
+        "HashCode": 893400750,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.AnchorTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -14552,7 +14552,7 @@
         }
       },
       {
-        "HashCode": -1372905653,
+        "HashCode": 1190330645,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.CacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -14681,7 +14681,7 @@
         }
       },
       {
-        "HashCode": -1578901802,
+        "HashCode": 1190655171,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ComponentTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -14738,7 +14738,7 @@
         }
       },
       {
-        "HashCode": -345101043,
+        "HashCode": -1209367540,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.DistributedCacheTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -14872,7 +14872,7 @@
         }
       },
       {
-        "HashCode": 1048571179,
+        "HashCode": -464134581,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.EnvironmentTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -14920,7 +14920,7 @@
         }
       },
       {
-        "HashCode": -556204552,
+        "HashCode": 372733399,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormActionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15339,7 +15339,7 @@
         }
       },
       {
-        "HashCode": -1424609945,
+        "HashCode": 801477985,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.FormTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15443,7 +15443,7 @@
         }
       },
       {
-        "HashCode": -989091245,
+        "HashCode": 130343283,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ImageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15491,7 +15491,7 @@
         }
       },
       {
-        "HashCode": -557369117,
+        "HashCode": 1328541925,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.InputTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15572,7 +15572,7 @@
         }
       },
       {
-        "HashCode": -231012393,
+        "HashCode": 1531952906,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LabelTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15607,7 +15607,7 @@
         }
       },
       {
-        "HashCode": -2073553743,
+        "HashCode": 1861200425,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.LinkTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15805,7 +15805,7 @@
         }
       },
       {
-        "HashCode": 10021205,
+        "HashCode": -1321196857,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.OptionTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15835,7 +15835,7 @@
         }
       },
       {
-        "HashCode": 1333856585,
+        "HashCode": 1428288593,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.PartialTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15918,7 +15918,7 @@
         }
       },
       {
-        "HashCode": -143321843,
+        "HashCode": -374612283,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.PersistComponentStateTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -15949,7 +15949,7 @@
         }
       },
       {
-        "HashCode": 1745918461,
+        "HashCode": 427235285,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ScriptTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16104,7 +16104,7 @@
         }
       },
       {
-        "HashCode": -155851358,
+        "HashCode": -427160421,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.SelectTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16165,7 +16165,7 @@
         }
       },
       {
-        "HashCode": -107938315,
+        "HashCode": 1663876291,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.TextAreaTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16209,7 +16209,7 @@
         }
       },
       {
-        "HashCode": 1985014691,
+        "HashCode": -1500783448,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationMessageTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16244,7 +16244,7 @@
         }
       },
       {
-        "HashCode": 508586453,
+        "HashCode": 1672200143,
         "Kind": "ITagHelper",
         "Name": "Microsoft.AspNetCore.Mvc.TagHelpers.ValidationSummaryTagHelper",
         "AssemblyName": "Microsoft.AspNetCore.Mvc.TagHelpers",
@@ -16280,7 +16280,7 @@
         }
       },
       {
-        "HashCode": 1847210442,
+        "HashCode": -2110475105,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -16376,7 +16376,7 @@
         }
       },
       {
-        "HashCode": 1967773350,
+        "HashCode": -734901960,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -16498,7 +16498,7 @@
         }
       },
       {
-        "HashCode": 681537741,
+        "HashCode": -507560527,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -16620,7 +16620,7 @@
         }
       },
       {
-        "HashCode": -1898913253,
+        "HashCode": -1282659863,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -16753,7 +16753,7 @@
         }
       },
       {
-        "HashCode": -2034194965,
+        "HashCode": -387197650,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -16886,7 +16886,7 @@
         }
       },
       {
-        "HashCode": -232972823,
+        "HashCode": 1667949065,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17019,7 +17019,7 @@
         }
       },
       {
-        "HashCode": 292475316,
+        "HashCode": -1973558226,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17152,7 +17152,7 @@
         }
       },
       {
-        "HashCode": 2045272693,
+        "HashCode": 1384135765,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17285,7 +17285,7 @@
         }
       },
       {
-        "HashCode": -1265870915,
+        "HashCode": -7630658,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17418,7 +17418,7 @@
         }
       },
       {
-        "HashCode": -897891563,
+        "HashCode": 1829496757,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17551,7 +17551,7 @@
         }
       },
       {
-        "HashCode": 1684281975,
+        "HashCode": 240538702,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17684,7 +17684,7 @@
         }
       },
       {
-        "HashCode": -2064208898,
+        "HashCode": 1233373767,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17817,7 +17817,7 @@
         }
       },
       {
-        "HashCode": 137476949,
+        "HashCode": 948938383,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -17950,7 +17950,7 @@
         }
       },
       {
-        "HashCode": 564470193,
+        "HashCode": -1476575210,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18083,7 +18083,7 @@
         }
       },
       {
-        "HashCode": 1411168175,
+        "HashCode": 1497448910,
         "Kind": "Components.Bind",
         "Name": "Bind_value",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18216,7 +18216,7 @@
         }
       },
       {
-        "HashCode": 833613411,
+        "HashCode": 1941873606,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18338,7 +18338,7 @@
         }
       },
       {
-        "HashCode": 1219736950,
+        "HashCode": -1106029689,
         "Kind": "Components.Bind",
         "Name": "Bind",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -18460,7 +18460,7 @@
         }
       },
       {
-        "HashCode": 1111605698,
+        "HashCode": -601724198,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18547,7 +18547,7 @@
         }
       },
       {
-        "HashCode": 1975498049,
+        "HashCode": -844068906,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputCheckbox",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18635,7 +18635,7 @@
         }
       },
       {
-        "HashCode": 1390595087,
+        "HashCode": 2049162630,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18722,7 +18722,7 @@
         }
       },
       {
-        "HashCode": 1452341428,
+        "HashCode": -1948670337,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputDate<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18810,7 +18810,7 @@
         }
       },
       {
-        "HashCode": 1082122371,
+        "HashCode": 1855173361,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18897,7 +18897,7 @@
         }
       },
       {
-        "HashCode": -1367229941,
+        "HashCode": -1786979164,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputNumber<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -18985,7 +18985,7 @@
         }
       },
       {
-        "HashCode": 1184438732,
+        "HashCode": 2066879344,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19072,7 +19072,7 @@
         }
       },
       {
-        "HashCode": -1680977096,
+        "HashCode": 1603176349,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputRadioGroup<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19160,7 +19160,7 @@
         }
       },
       {
-        "HashCode": -1800244985,
+        "HashCode": 156167924,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19247,7 +19247,7 @@
         }
       },
       {
-        "HashCode": -1194817556,
+        "HashCode": -16559404,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputSelect<TValue>",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19335,7 +19335,7 @@
         }
       },
       {
-        "HashCode": 1706807060,
+        "HashCode": -1068925175,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19422,7 +19422,7 @@
         }
       },
       {
-        "HashCode": 1563589095,
+        "HashCode": -579268261,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputText",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19510,7 +19510,7 @@
         }
       },
       {
-        "HashCode": -2050084173,
+        "HashCode": 2109370036,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19597,7 +19597,7 @@
         }
       },
       {
-        "HashCode": 827177696,
+        "HashCode": 1089985439,
         "Kind": "Components.Bind",
         "Name": "Microsoft.AspNetCore.Components.Forms.InputTextArea",
         "AssemblyName": "Microsoft.AspNetCore.Components.Web",
@@ -19685,7 +19685,7 @@
         }
       },
       {
-        "HashCode": -1084292795,
+        "HashCode": -2137237415,
         "Kind": "Components.Ref",
         "Name": "Ref",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -19724,7 +19724,7 @@
         }
       },
       {
-        "HashCode": -589933173,
+        "HashCode": -1535755054,
         "Kind": "Components.Key",
         "Name": "Key",
         "AssemblyName": "Microsoft.AspNetCore.Components",
@@ -19768,8 +19768,13 @@
   "RootNamespace": "XCaliberBlazor",
   "Documents": [
     {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Pages\\Error.razor",
-      "TargetPath": "Components\\Pages\\Error.razor",
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Pages\\PumpControl.razor",
+      "TargetPath": "Pages\\PumpControl.razor",
+      "FileKind": "component"
+    },
+    {
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Pages\\LogView.razor",
+      "TargetPath": "Pages\\LogView.razor",
       "FileKind": "component"
     },
     {
@@ -19778,24 +19783,14 @@
       "FileKind": "component"
     },
     {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Pages\\PumpControl.razor",
-      "TargetPath": "Pages\\PumpControl.razor",
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Pages\\Error.razor",
+      "TargetPath": "Components\\Pages\\Error.razor",
       "FileKind": "component"
     },
     {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\App.razor",
-      "TargetPath": "Components\\App.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Pages\\Home.razor",
-      "TargetPath": "Components\\Pages\\Home.razor",
-      "FileKind": "component"
-    },
-    {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Layout\\NavMenu.razor",
-      "TargetPath": "Components\\Layout\\NavMenu.razor",
-      "FileKind": "component"
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\_Imports.razor",
+      "TargetPath": "Components\\_Imports.razor",
+      "FileKind": "componentImport"
     },
     {
       "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Routes.razor",
@@ -19808,18 +19803,23 @@
       "FileKind": "component"
     },
     {
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Layout\\NavMenu.razor",
+      "TargetPath": "Components\\Layout\\NavMenu.razor",
+      "FileKind": "component"
+    },
+    {
       "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Pages\\Weather.razor",
       "TargetPath": "Components\\Pages\\Weather.razor",
       "FileKind": "component"
     },
     {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\_Imports.razor",
-      "TargetPath": "Components\\_Imports.razor",
-      "FileKind": "componentImport"
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\App.razor",
+      "TargetPath": "Components\\App.razor",
+      "FileKind": "component"
     },
     {
-      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Pages\\LogView.razor",
-      "TargetPath": "Pages\\LogView.razor",
+      "FilePath": "c:\\work\\Xcalibur\\XCaliberBlazor\\Components\\Pages\\Home.razor",
+      "TargetPath": "Components\\Pages\\Home.razor",
       "FileKind": "component"
     }
   ],

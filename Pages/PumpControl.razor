@@ -340,7 +340,7 @@
             byte address = (byte)(0x31 + pumpAddresses[pumpIndex]);
             using var cts = new CancellationTokenSource(5000); // 5秒タイムアウト
             
-            bool success = await PumpController.SendCommandAsync(command, address, cts.Token, expectsResponse);
+            bool success = await PumpController.SendCommandAsync(command, address, cts.Token, expectsResponse, SerialPortService);
             
             if (success)
             {

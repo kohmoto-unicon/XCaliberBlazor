@@ -3,3 +3,6 @@ C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.AssemblyInfoInpu
 C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.AssemblyInfo.cs
 C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.csproj.CoreCompileInputs.cache
 C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.MvcApplicationPartsAssemblyInfo.cache
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.csproj.AssemblyReference.cache
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\work\Xcalibur\XCaliberBlazor\obj\Debug\net8.0\XCaliberBlazor.sourcelink.json

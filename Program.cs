@@ -9,8 +9,8 @@ builder.Services.AddRazorComponents()
 
 // サービスを追加
 builder.Services.AddSingleton<ILogService, LogService>();
-builder.Services.AddSingleton<PumpController>();
 builder.Services.AddSingleton<ISerialPortService, SerialPortService>();
+builder.Services.AddSingleton<PumpController>();
 
 var app = builder.Build();
 
