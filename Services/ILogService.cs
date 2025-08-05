@@ -5,5 +5,6 @@ namespace XCaliberBlazor.Services
     {
         void AddLog(string direction, DateTime time, byte[] data, string decoded);
         string DecodePayload(byte[] frame);
+        event Action<string, DateTime, byte[], string>? LogAdded;
     }
 }

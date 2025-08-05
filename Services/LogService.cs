@@ -4,11 +4,16 @@ namespace XCaliberBlazor.Services
 {
     public class LogService : ILogService
     {
+        public event Action<string, DateTime, byte[], string>? LogAdded;
+
         public void AddLog(string direction, DateTime time, byte[] data, string decoded)
         {
             // TODO: Implement logging logic
             // This is a basic implementation - you can extend it to write to file, database, etc.
             Console.WriteLine($"[{time:yyyy-MM-dd HH:mm:ss}] {direction}: {decoded}");
+            
+            // イベントを発火
+            LogAdded?.Invoke(direction, time, data, decoded);
         }
 
         public string DecodePayload(byte[] frame)

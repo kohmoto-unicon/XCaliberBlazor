@@ -1,7 +1,56 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>XCaliber ポンプ制御システム</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="jumbotron">
+                <h1 class="display-4">XCaliber ポンプ制御システム</h1>
+                <p class="lead">Windows FormsアプリケーションからBlazorに移植されたポンプ制御システムです。</p>
+                <hr class="my-4">
+                <p>このシステムでは、最大6台のポンプを同時に制御できます。COMポートを通じてシリアル通信を行い、各ポンプの動作を制御します。</p>
+                <a class="btn btn-primary btn-lg" href="pump" role="button">ポンプ制御画面へ</a>
+            </div>
+        </div>
+    </div>
 
-Welcome to your new app.
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>主な機能</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">COMポート制御</li>
+                        <li class="list-group-item">6台のポンプ同時制御</li>
+                        <li class="list-group-item">個別ポンプ設定</li>
+                        <li class="list-group-item">定期ログ機能</li>
+                        <li class="list-group-item">デバッグログ表示</li>
+                        <li class="list-group-item">設定保存・読み込み</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>対応コマンド</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">初期化 (ZR)</li>
+                        <li class="list-group-item">位置リセット (AR)</li>
+                        <li class="list-group-item">速度設定 (vR, VR)</li>
+                        <li class="list-group-item">移動制御 (DR, PR)</li>
+                        <li class="list-group-item">ループ実行 (ggP...R)</li>
+                        <li class="list-group-item">停止 (TR)</li>
+                        <li class="list-group-item">ステータス確認 (QR)</li>
+                        <li class="list-group-item">パラメータ照会 (?系)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

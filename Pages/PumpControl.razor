@@ -4,8 +4,55 @@
 @inject PumpController PumpController
 @using System.Threading
 @using System.Threading.Tasks
+@inject IJSRuntime JSRuntime
 
 <h3>ポンプ制御システム</h3>
+
+<!-- メニューバー -->
+<div class="navbar navbar-expand-lg navbar-dark bg-dark mb-3">
+    <div class="container-fluid">
+        <span class="navbar-brand">XCaliber ポンプ制御</span>
+        <div class="navbar-nav">
+            <div class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle" @onclick="() => TogglePortMenu()">
+                    ポート
+                </button>
+                @if (showPortMenu)
+                {
+                    <div class="dropdown-menu show">
+                        @foreach (var port in availablePorts)
+                        {
+                            <a class="dropdown-item" href="#" @onclick="() => SelectPort(port)">@port</a>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle" @onclick="() => ToggleFileMenu()">
+                    ファイル
+                </button>
+                @if (showFileMenu)
+                {
+                    <div class="dropdown-menu show">
+                        <a class="dropdown-item" href="#" @onclick="SaveSettings">設定保存</a>
+                        <a class="dropdown-item" href="#" @onclick="LoadSettings">設定読み込み</a>
+                    </div>
+                }
+            </div>
+            <div class="nav-item dropdown">
+                <button class="nav-link dropdown-toggle" @onclick="() => ToggleHelpMenu()">
+                    ヘルプ
+                </button>
+                @if (showHelpMenu)
+                {
+                    <div class="dropdown-menu show">
+                        <a class="dropdown-item" href="#" @onclick="ShowVersion">バージョン情報</a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
 
 <div class="container-fluid">
     <!-- COMポート制御 -->
@@ -41,6 +88,45 @@
                 </div>
             </div>
         </div>
+        
+        <!-- 定期ログ制御 -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h6>定期ログ制御</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>ログ間隔 (秒):</label>
+                            <input type="number" class="form-control" @bind="logInterval" min="1" max="60" />
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mt-4">
+                                <button class="btn @(isLogging ? "btn-danger" : "btn-success")" @onclick="ToggleLogging">
+                                    @(isLogging ? "ログ停止" : "ログ開始")
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- デバッグログ表示エリア -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6>デバッグログ</h6>
+                    <button class="btn btn-sm btn-outline-secondary float-end" @onclick="ClearDebugLog">クリア</button>
+                </div>
+                <div class="card-body">
+                    <textarea class="form-control" rows="8" readonly>@debugLog</textarea>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ポンプ制御パネル -->
@@ -51,7 +137,15 @@
             <div class="col-md-6 mb-3">
                 <div class="card">
                     <div class="card-header">
-                        <h6>ポンプ @(i + 1) 号機</h6>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h6>ポンプ @(i + 1) 号機</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" @bind="logCheckBoxes[i]" id="logCheck@(i)">
+                                <label class="form-check-label" for="logCheck@(i)">
+                                    定期ログ
+                                </label>
+                            </div>
+                        </div>
                     </div>
                     <div class="card-body">
                         <div class="row">
@@ -90,7 +184,7 @@
                                 <input type="number" class="form-control mb-2" @bind="loop2Values[i]" />
 
                                 <label>パラメータ照会:</label>
-                                <select class="form-select mb-2" @bind="parameterQueries[i]">
+                                <select class="form-select mb-2" @bind="parameterQueries[i]" title="コマンド一覧を表示">
                                     <option value="?">プランジャーの絶対ポジション</option>
                                     <option value="?1">初速</option>
                                     <option value="?2">最高速度</option>
@@ -152,37 +246,12 @@
             </div>
         }
     </div>
-
-    <!-- 定期ログ制御 -->
-    <div class="row mt-3">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-header">
-                    <h6>定期ログ制御</h6>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label>ログ間隔 (秒):</label>
-                            <input type="number" class="form-control" @bind="logInterval" min="1" max="60" />
-                        </div>
-                        <div class="col-md-6">
-                            <div class="mt-4">
-                                <button class="btn @(isLogging ? "btn-danger" : "btn-success")" @onclick="ToggleLogging">
-                                    @(isLogging ? "ログ停止" : "ログ開始")
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 
 @code {
     private List<string> availablePorts = new();
     private string selectedPort = "";
+    private string debugLog = "";
     
     // ポンプ制御用の配列
     private int[] pumpAddresses = new int[6] { 0, 1, 2, 3, 4, 5 };
@@ -196,12 +265,18 @@
     private int[] loop2Values = new int[6] { 1, 1, 1, 1, 1, 1 };
     private string[] parameterQueries = new string[6] { "?", "?", "?", "?", "?", "?" };
     private string[] pumpResponses = new string[6] { "", "", "", "", "", "" };
+    private bool[] logCheckBoxes = new bool[6] { false, false, false, false, false, false };
 
     // 定期ログ制御
     private int logInterval = 10;
     private bool isLogging = false;
     private Timer? logTimer;
     private int currentPumpIndex = 0;
+
+    // メニュー表示フラグ
+    private bool showPortMenu = false;
+    private bool showFileMenu = false;
+    private bool showHelpMenu = false;
 
     protected override void OnInitialized()
     {
@@ -210,6 +285,24 @@
         {
             selectedPort = availablePorts[0];
         }
+        
+        // デバッグログコールバックを設定
+        PumpController.DebugLogCallback = async (string text) =>
+        {
+            debugLog += $"{DateTime.Now:HH:mm:ss} - {text}\n";
+            if (debugLog.Length > 10000) // ログが長すぎる場合は先頭を削除
+            {
+                debugLog = debugLog.Substring(debugLog.Length - 5000);
+            }
+            StateHasChanged();
+            await Task.CompletedTask;
+        };
+    }
+
+    private void SelectPort(string port)
+    {
+        selectedPort = port;
+        StateHasChanged();
     }
 
     private void OpenPort()
@@ -224,6 +317,12 @@
     private void ClosePort()
     {
         SerialPortService.ClosePort();
+        StateHasChanged();
+    }
+
+    private void ClearDebugLog()
+    {
+        debugLog = "";
         StateHasChanged();
     }
 
@@ -366,13 +465,138 @@
 
         if (currentPumpIndex < 6)
         {
-            await GetStatus(currentPumpIndex);
+            if (logCheckBoxes[currentPumpIndex])
+            {
+                await GetStatus(currentPumpIndex);
+            }
             currentPumpIndex++;
         }
         else
         {
             currentPumpIndex = 0;
         }
+    }
+
+    // メニュー機能
+    private async Task SaveSettings()
+    {
+        try
+        {
+            var settings = new
+            {
+                PumpAddresses = pumpAddresses,
+                PlaceResetValues = placeResetValues,
+                InitialSpeedValues = initialSpeedValues,
+                GradientValues = gradientValues,
+                MaxSpeedValues = maxSpeedValues,
+                MoveUpValues = moveUpValues,
+                MoveDownValues = moveDownValues,
+                Loop1Values = loop1Values,
+                Loop2Values = loop2Values,
+                ParameterQueries = parameterQueries,
+                LogInterval = logInterval
+            };
+
+            var json = System.Text.Json.JsonSerializer.Serialize(settings);
+            await JSRuntime.InvokeVoidAsync("localStorage.setItem", "pumpSettings", json);
+            
+            debugLog += $"{DateTime.Now:HH:mm:ss} - 設定を保存しました\n";
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            debugLog += $"{DateTime.Now:HH:mm:ss} - 設定保存エラー: {ex.Message}\n";
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadSettings()
+    {
+        try
+        {
+            var json = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "pumpSettings");
+            if (!string.IsNullOrEmpty(json))
+            {
+                var settings = System.Text.Json.JsonSerializer.Deserialize<dynamic>(json);
+                
+                // 設定を復元
+                if (settings.TryGetProperty("PumpAddresses", out var addresses))
+                    pumpAddresses = addresses.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("PlaceResetValues", out var placeReset))
+                    placeResetValues = placeReset.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("InitialSpeedValues", out var initialSpeed))
+                    initialSpeedValues = initialSpeed.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("GradientValues", out var gradient))
+                    gradientValues = gradient.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("MaxSpeedValues", out var maxSpeed))
+                    maxSpeedValues = maxSpeed.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("MoveUpValues", out var moveUp))
+                    moveUpValues = moveUp.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("MoveDownValues", out var moveDown))
+                    moveDownValues = moveDown.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("Loop1Values", out var loop1))
+                    loop1Values = loop1.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("Loop2Values", out var loop2))
+                    loop2Values = loop2.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+                
+                if (settings.TryGetProperty("ParameterQueries", out var queries))
+                    parameterQueries = queries.EnumerateArray().Select(x => x.GetString()).ToArray();
+                
+                if (settings.TryGetProperty("LogInterval", out var interval))
+                    logInterval = interval.GetInt32();
+                
+                debugLog += $"{DateTime.Now:HH:mm:ss} - 設定を読み込みました\n";
+                StateHasChanged();
+            }
+            else
+            {
+                debugLog += $"{DateTime.Now:HH:mm:ss} - 保存された設定が見つかりません\n";
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            debugLog += $"{DateTime.Now:HH:mm:ss} - 設定読み込みエラー: {ex.Message}\n";
+            StateHasChanged();
+        }
+    }
+
+    private void ShowVersion()
+    {
+        debugLog += $"{DateTime.Now:HH:mm:ss} - XCaliber ポンプ制御システム v1.0\n";
+        StateHasChanged();
+    }
+
+    private void TogglePortMenu()
+    {
+        showPortMenu = !showPortMenu;
+        showFileMenu = false;
+        showHelpMenu = false;
+        StateHasChanged();
+    }
+
+    private void ToggleFileMenu()
+    {
+        showFileMenu = !showFileMenu;
+        showPortMenu = false;
+        showHelpMenu = false;
+        StateHasChanged();
+    }
+
+    private void ToggleHelpMenu()
+    {
+        showHelpMenu = !showHelpMenu;
+        showPortMenu = false;
+        showFileMenu = false;
+        StateHasChanged();
     }
 
     public void Dispose()

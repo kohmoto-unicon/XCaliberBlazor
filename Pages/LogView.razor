@@ -1,0 +1,574 @@
+@page "/log"
+@inject ILogService LogService
+@inject IJSRuntime JSRuntime
+@using System.Text
+
+<h3>ログ表示・保存</h3>
+
+<div class="container-fluid">
+    <!-- ログ制御パネル -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6>ログ制御</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" @bind="noLogNormalResponse" id="noLogCheck">
+                                <label class="form-check-label" for="noLogCheck">
+                                    正常応答はログしない
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" @bind="skipSamePumpLog" id="skipSameCheck">
+                                <label class="form-check-label" for="skipSameCheck">
+                                    前と同じならログしない
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-primary me-2" @onclick="ClearLog">クリア</button>
+                            <button class="btn btn-success me-2" @onclick="SaveLog">セーブ</button>
+                            <button class="btn btn-info" @onclick="LoadLog">ロード</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ログ表示テーブル -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h6>通信ログ</h6>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th style="width: 80px;">方向</th>
+                                    <th style="width: 150px;">日時</th>
+                                    <th style="width: 400px;">生データ</th>
+                                    <th>内容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var logEntry in logEntries)
+                                {
+                                    <tr>
+                                        <td>@logEntry.Direction</td>
+                                        <td>@logEntry.Time.ToString("yyyy/MM/dd HH:mm:ss")</td>
+                                        <td>@logEntry.HexData</td>
+                                        <td>@logEntry.Content</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<LogEntry> logEntries = new();
+    private bool noLogNormalResponse = false;
+    private bool skipSamePumpLog = false;
+    
+    // ログ処理用の辞書
+    private Dictionary<int, PumpLogInfo> lastPumpLogs = new();
+    private int? lastLoggedPumpNo = null;
+    private int? lastSentPumpNo = null;
+    private string? lastSentCommand = null;
+
+    public class LogEntry
+    {
+        public string Direction { get; set; } = "";
+        public DateTime Time { get; set; }
+        public string HexData { get; set; } = "";
+        public string Content { get; set; } = "";
+    }
+
+    private class PumpLogInfo
+    {
+        public string? LastCommand { get; set; }
+        public string? LastResponse { get; set; }
+    }
+
+    protected override void OnInitialized()
+    {
+        // LogServiceのログイベントを購読
+        LogService.LogAdded += OnLogAdded;
+    }
+
+    private void OnLogAdded(string direction, DateTime time, byte[] data, string decoded)
+    {
+        string parsedText = AnalyzeData(data);
+        bool isNormalResponse = parsedText.Contains("正常");
+        string hex = string.Join(" ", data.Select(b => b.ToString("X2")));
+
+        // 直近のポンプNoを決定
+        int? pumpNoToUse = lastSentPumpNo ?? lastLoggedPumpNo;
+
+        // 正常応答スキップ機能
+        if (noLogNormalResponse && isNormalResponse)
+        {
+            return;
+        }
+
+        // 重複判定
+        if (skipSamePumpLog && pumpNoToUse.HasValue)
+        {
+            int pumpNo = pumpNoToUse.Value;
+            if (!lastPumpLogs.ContainsKey(pumpNo))
+                lastPumpLogs[pumpNo] = new PumpLogInfo();
+
+            var pumpLog = lastPumpLogs[pumpNo];
+
+            if (direction == "受信" &&
+                pumpLog.LastCommand != null &&
+                pumpLog.LastResponse == parsedText)
+            {
+                return; // 重複と判定してスキップ
+            }
+        }
+
+        // ログ追加
+        var logEntry = new LogEntry
+        {
+            Direction = direction,
+            Time = time,
+            HexData = hex,
+            Content = parsedText
+        };
+
+        logEntries.Add(logEntry);
+
+        // 送信ログ処理
+        if (direction == "送信" && lastSentPumpNo.HasValue)
+        {
+            lastLoggedPumpNo = lastSentPumpNo;
+            if (!lastPumpLogs.ContainsKey(lastSentPumpNo.Value))
+                lastPumpLogs[lastSentPumpNo.Value] = new PumpLogInfo();
+
+            lastPumpLogs[lastSentPumpNo.Value].LastCommand = lastSentCommand;
+        }
+
+        // 受信ログ処理
+        if (direction == "受信" && pumpNoToUse.HasValue)
+        {
+            if (!lastPumpLogs.ContainsKey(pumpNoToUse.Value))
+                lastPumpLogs[pumpNoToUse.Value] = new PumpLogInfo();
+
+            lastPumpLogs[pumpNoToUse.Value].LastResponse = parsedText;
+
+            // 緊急判定用に null化
+            lastSentCommand = null;
+            lastSentPumpNo = null;
+        }
+
+        StateHasChanged();
+    }
+
+    private void ClearLog()
+    {
+        logEntries.Clear();
+        lastPumpLogs.Clear();
+        lastLoggedPumpNo = null;
+        lastSentPumpNo = null;
+        lastSentCommand = null;
+        StateHasChanged();
+    }
+
+    private async Task SaveLog()
+    {
+        try
+        {
+            var csvContent = new StringBuilder();
+            csvContent.AppendLine("方向,日時,生データ,内容");
+            
+            foreach (var entry in logEntries)
+            {
+                csvContent.AppendLine($"{entry.Direction},{entry.Time:yyyy/MM/dd HH:mm:ss},{entry.HexData.Replace(",", " ")},{entry.Content.Replace(",", " ")}");
+            }
+
+            // 簡素化された保存機能（コンソールに出力）
+            Console.WriteLine("=== ログ保存 ===");
+            Console.WriteLine(csvContent.ToString());
+            
+            // 実際のファイル保存は後で実装
+            // 現在はコンソールに出力
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"ログ保存エラー: {ex.Message}");
+        }
+    }
+
+    private async Task LoadLog()
+    {
+        try
+        {
+            // 簡素化された読み込み機能
+            // 実際のファイル読み込みは後で実装
+            Console.WriteLine("ログ読み込み機能は後で実装予定");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"ログ読み込みエラー: {ex.Message}");
+        }
+    }
+
+    private string AnalyzeData(byte[] data)
+    {
+        if (data == null || data.Length < 3)
+            return "データが短すぎます";
+
+        if (data[0] != 0x02)
+            return "STXが存在しません";
+
+        byte typeByte = data[1];
+
+        if (typeByte == 0x30)
+        {
+            return ReceivedDataAnalyze(data);
+        }
+        else if (typeByte >= 0x31 && typeByte <= 0x3F)
+        {
+            return SendDataAnalyze(data);
+        }
+        else
+        {
+            return $"不明なタイプバイト: 0x{typeByte:X2}";
+        }
+    }
+
+    private static readonly Dictionary<int, string> pumpErrorDescriptions = new Dictionary<int, string>
+    {
+        { 0x01, "初期化エラー（再初期化が必要）" },
+        { 0x02, "無効なコマンド（未確認コマンド）" },
+        { 0x03, "無効なパラメータ（n値が不正など）" },
+        { 0x04, "コマンド構成エラー（通信プロトコル）" },
+        { 0x06, "EEPROMエラー（要サービス連絡）" },
+        { 0x07, "未初期化（初期化前に操作）" },
+        { 0x09, "プランジャー通信エラー（圧力制限）" },
+        { 0x0A, "バルブ過負荷（詰まり・背圧など）" },
+        { 0x0B, "プランジャー移動不可（バルブバイパス中）" },
+        { 0x0F, "コマンドバッファオーバーフロー" }
+    };
+
+    private static string ExtractAsciiNumber(byte[] data, int startIndex)
+    {
+        var sb = new StringBuilder();
+        for (int i = startIndex; i < data.Length; i++)
+        {
+            if (data[i] == 0x03)  // ETX
+                break;
+            sb.Append((char)data[i]);
+        }
+        return sb.ToString();
+    }
+
+    private string ReceivedDataAnalyze(byte[] data)
+    {
+        if (data.Length < 5 || data[0] != 0x02 || data[1] != 0x30 || data[data.Length-2] != 0x03)
+            return "受信データ形式不正";
+
+        if (lastSentPumpNo == null || lastSentCommand == null)
+            return "直前の送信履歴がありません";
+
+        string sentCommand = lastSentCommand;
+        int pumpNo = lastSentPumpNo.Value;
+
+        // 動作指示系コマンドかどうか
+        char head = sentCommand[0];
+        bool isMotionCommand = (head >= 'A' && head <= 'Z') || (head >= 'a' && head <= 'z') || (sentCommand == "?29");
+
+        if (isMotionCommand)
+        {
+            byte statusByte = data[2];
+
+            string statusCategory;
+            string errorInfo;
+
+            if ((statusByte & 0xF0) == 0x40)
+                statusCategory = "Busy中";
+            else if ((statusByte & 0xF0) == 0x60)
+                statusCategory = "待機中";
+            else
+                return string.Format("ポンプ{0}：不明なステータス 0x{1:X2}", pumpNo, statusByte);
+
+            int lowerBits = statusByte & 0x0F;
+            if (lowerBits == 0x00)
+            {
+                errorInfo = "（正常）";
+            }
+            else
+            {
+                string description;
+                if (pumpErrorDescriptions.TryGetValue(lowerBits, out description))
+                {
+                    errorInfo = string.Format("（異常コード: 0x{0:X}, {1}）", lowerBits, description);
+                }
+                else
+                {
+                    errorInfo = string.Format("（異常コード: 0x{0:X}, 未知のエラー）", lowerBits);
+                }
+            }
+
+            return string.Format("ポンプ{0}：{1} {2}", pumpNo, statusCategory, errorInfo);
+        }
+        else
+        {
+            if (sentCommand.StartsWith("?"))
+            {
+                string valueStr = ExtractAsciiNumber(data, 3);
+                string responseText;
+
+                switch (sentCommand)
+                {
+                    case "?":
+                        responseText = $"プランジャーの絶対ポジション：{valueStr}";
+                        break;
+                    case "?1":
+                        responseText = $"初速：{valueStr} パルス/秒";
+                        break;
+                    case "?2":
+                        responseText = $"最高速度：{valueStr} パルス/秒";
+                        break;
+                    case "?3":
+                        responseText = $"カットオフ速度：{valueStr} パルス/秒";
+                        break;
+                    case "?4":
+                        responseText = $"現在位置：{valueStr}";
+                        break;
+                    case "?6":
+                        responseText = $"バルブポジション：{valueStr}";
+                        break;
+                    case "?10":
+                        responseText = $"バッファステータス：0x{valueStr:X2}";
+                        break;
+                    case "?12":
+                        responseText = $"バックラッシュ量：{valueStr}";
+                        break;
+                    case "?13":
+                        responseText = (valueStr == "0") ? "補助入力1：OFF" : "補助入力1：ON";
+                        break;
+                    case "?14":
+                        responseText = (valueStr == "0") ? "補助入力2：OFF" : "補助入力2：ON";
+                        break;
+                    case "?15":
+                        responseText = $"初期化回数：{valueStr}";
+                        break;
+                    case "?16":
+                        responseText = $"プランジャーの移動数：{valueStr}";
+                        break;
+                    case "?17":
+                        responseText = $"バルブの移動数：{valueStr}";
+                        break;
+                    case "?18":
+                        responseText = $"最終バルブ移動数：{valueStr}";
+                        break;
+                    case "?20":
+                        responseText = $"ファームウェアチェックサム：0x{valueStr:X2}";
+                        break;
+                    case "?22":
+                        responseText = $"液体センサー現在値：{valueStr}";
+                        break;
+                    case "?23":
+                        responseText = $"ファームウェアバージョン：{valueStr}";
+                        break;
+                    case "?24":
+                        responseText = $"ゼロギャップ：{valueStr}";
+                        break;
+                    case "?76":
+                        responseText = $"ポンプ構成情報：0x{valueStr:X2}";
+                        break;
+                    default:
+                        responseText = $"[{sentCommand}] 応答値：0x{valueStr:X2}";
+                        break;
+                }
+
+                return $"ポンプ{pumpNo}{responseText}";
+            }
+
+            return string.Format("ポンプ{0}：コマンド[{1}] に対する応答: {2}", pumpNo, sentCommand, data[2].ToString("X2"));
+        }
+    }
+
+    private string SendDataAnalyze(byte[] data)
+    {
+        if (data.Length < 6)
+            return "送信データが短すぎます";
+
+        if (data[0] != 0x02 || data[2] != 0x31 || data[data.Length - 2] != 0x03)
+            return "送信データ形式エラー";
+
+        // アドレスから号機番号を取得
+        byte addressByte = data[1];
+        int pumpNo = addressByte - 0x30;
+
+        if (pumpNo < 1 || pumpNo > 15)
+            return string.Format("不正なアドレス: 0x{0:X2}", addressByte);
+
+        // コマンド部分を抽出
+        int commandStart = 3;
+        int commandLength = data.Length - 5;
+        byte[] commandBytes = new byte[commandLength];
+        Array.Copy(data, commandStart, commandBytes, 0, commandLength);
+
+        string commandText = Encoding.ASCII.GetString(commandBytes);
+
+        // 末尾のRは削除
+        if (commandText.EndsWith("R"))
+        {
+            commandText = commandText.Substring(0, commandText.Length - 1);
+        }
+
+        // 直前に送ったコマンドとして送り先と共に覚える
+        lastSentPumpNo = pumpNo;
+        lastSentCommand = commandText;
+
+        // コマンド解析
+        string commandDesc;
+
+        if (commandText == "Z")
+        {
+            commandDesc = "初期化";
+        }
+        else if (commandText.StartsWith("A"))
+        {
+            string position = commandText.Substring(1);
+            commandDesc = string.Format("位置{0}に設定", position);
+        }
+        else if (commandText.StartsWith("D"))
+        {
+            string volume = commandText.Substring(1);
+            commandDesc = $"吐出{volume}ステップ";
+        }
+        else if (commandText.StartsWith("P"))
+        {
+            string volume = commandText.Substring(1);
+            commandDesc = $"吸引{volume}ステップ";
+        }
+        else if (commandText.StartsWith("v"))
+        {
+            string speed = commandText.Substring(1);
+            commandDesc = $"初速{speed}パルス/秒に設定";
+        }
+        else if (commandText.StartsWith("V"))
+        {
+            string speed = commandText.Substring(1);
+            commandDesc = $"最高速{speed}パルス/秒に設定";
+        }
+        else if (commandText.StartsWith("L"))
+        {
+            string level = commandText.Substring(1);
+            commandDesc = $"勾配レベル{level}に設定";
+        }
+        else if (commandText.StartsWith("T"))
+        {
+            commandDesc = "動作停止";
+        }
+        else if (commandText == "?")
+        {
+            commandDesc = "プランジャーの絶対ポジション照会";
+        }
+        else if (commandText == "?1")
+        {
+            commandDesc = "初速を照会";
+        }
+        else if (commandText == "?2")
+        {
+            commandDesc = "最高速度を照会";
+        }
+        else if (commandText == "?3")
+        {
+            commandDesc = "カットオフ速度を照会";
+        }
+        else if (commandText == "?4")
+        {
+            commandDesc = "実際位置を照会";
+        }
+        else if (commandText == "?6")
+        {
+            commandDesc = "バルブのポジション照会";
+        }
+        else if (commandText == "?10")
+        {
+            commandDesc = "コマンドバッファのステータス照会";
+        }
+        else if (commandText == "?12")
+        {
+            commandDesc = "バックラッシュ・インクリメント数を照会";
+        }
+        else if (commandText == "?13")
+        {
+            commandDesc = "補助入力#1の状態を照会";
+        }
+        else if (commandText == "?14")
+        {
+            commandDesc = "補助入力#2の状態を照会";
+        }
+        else if (commandText == "?15")
+        {
+            commandDesc = "初期化回数を照会";
+        }
+        else if (commandText == "?16")
+        {
+            commandDesc = "プランジャーの移動数を照会";
+        }
+        else if (commandText == "?17")
+        {
+            commandDesc = "バルブの移動数を照会";
+        }
+        else if (commandText == "?18")
+        {
+            commandDesc = "バルブの最終移動数を照会";
+        }
+        else if (commandText == "?20")
+        {
+            commandDesc = "ファームウェアのチェックサムを照会";
+        }
+        else if (commandText == "?22")
+        {
+            commandDesc = "バルブ液体センサー値を照会";
+        }
+        else if (commandText == "?23")
+        {
+            commandDesc = "ファームウェアのバージョンを照会";
+        }
+        else if (commandText == "?24")
+        {
+            commandDesc = "ゼロ・ギャップ・インクリメントを照会";
+        }
+        else if (commandText == "?29")
+        {
+            commandDesc = "デバイスステータスを照会";
+        }
+        else if (commandText == "?76")
+        {
+            commandDesc = "ポンプ構成情報を照会";
+        }
+        else
+        {
+            commandDesc = string.Format("コマンド[{0}]", commandText);
+        }
+
+        return string.Format("{0} → {1}号機", commandDesc, pumpNo);
+    }
+
+    public void Dispose()
+    {
+        LogService.LogAdded -= OnLogAdded;
+    }
+} 
