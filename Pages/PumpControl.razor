@@ -1,4 +1,11 @@
 @page "/pump"
+
+
+@using System.Text.Json.Nodes
+@using System.Text.Json
+@using Microsoft.JSInterop
+@using XCaliberBlazor.Services
+
 @inject ISerialPortService SerialPortService
 @inject ILogService LogService
 @inject PumpController PumpController
@@ -286,6 +293,9 @@
             selectedPort = availablePorts[0];
         }
         
+        // SerialPortServiceとPumpControllerを連携
+        SerialPortService.SetPumpController(PumpController);
+        
         // デバッグログコールバックを設定
         PumpController.DebugLogCallback = async (string text) =>
         {
@@ -517,41 +527,67 @@
             var json = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "pumpSettings");
             if (!string.IsNullOrEmpty(json))
             {
-                var settings = System.Text.Json.JsonSerializer.Deserialize<dynamic>(json);
                 
                 // 設定を復元
-                if (settings.TryGetProperty("PumpAddresses", out var addresses))
-                    pumpAddresses = addresses.EnumerateArray().Select(x => x.GetInt32()).ToArray();
+    
+                // json文字列を JsonNode として解析します
+                var settingsNode = JsonNode.Parse(json);
+
+                // is 演算子を使うと、nullチェックと型チェック、そして値の取り出しが同時にできてスマートです！
+                if (settingsNode?["PumpAddresses"] is JsonArray addresses)
+                {
+                    var pumpAddresses = addresses.Select(x => (int)x!).ToArray();
+                }
                 
-                if (settings.TryGetProperty("PlaceResetValues", out var placeReset))
-                    placeResetValues = placeReset.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("InitialSpeedValues", out var initialSpeed))
-                    initialSpeedValues = initialSpeed.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("GradientValues", out var gradient))
-                    gradientValues = gradient.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("MaxSpeedValues", out var maxSpeed))
-                    maxSpeedValues = maxSpeed.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("MoveUpValues", out var moveUp))
-                    moveUpValues = moveUp.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("MoveDownValues", out var moveDown))
-                    moveDownValues = moveDown.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("Loop1Values", out var loop1))
-                    loop1Values = loop1.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("Loop2Values", out var loop2))
-                    loop2Values = loop2.EnumerateArray().Select(x => x.GetInt32()).ToArray();
-                
-                if (settings.TryGetProperty("ParameterQueries", out var queries))
-                    parameterQueries = queries.EnumerateArray().Select(x => x.GetString()).ToArray();
-                
-                if (settings.TryGetProperty("LogInterval", out var interval))
-                    logInterval = interval.GetInt32();
+                if (settingsNode?["PlaceResetValues"] is JsonArray placeReset)
+                {
+                    placeResetValues = placeReset.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["InitialSpeedValues"] is JsonArray initialSpeed)
+                {
+                    initialSpeedValues = initialSpeed.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["GradientValues"] is JsonArray gradient)
+                {
+                    gradientValues = gradient.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["MaxSpeedValues"] is JsonArray maxSpeed)
+                {
+                    maxSpeedValues = maxSpeed.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["MoveUpValues"] is JsonArray moveUp)
+                {
+                    moveUpValues = moveUp.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["MoveDownValues"] is JsonArray moveDown)
+                {
+                    moveDownValues = moveDown.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["Loop1Values"] is JsonArray loop1)
+                {
+                    loop1Values = loop1.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["Loop2Values"] is JsonArray loop2)
+                {
+                    loop2Values = loop2.Select(x => (int)x!).ToArray();
+                }
+
+                if (settingsNode?["ParameterQueries"] is JsonArray queries)
+                {
+                    parameterQueries = queries.Select(x => (string)x!).ToArray();
+                }
+
+                if (settingsNode?["LogInterval"] is JsonValue interval)
+                {
+                    logInterval = (int)interval;
+                }
                 
                 debugLog += $"{DateTime.Now:HH:mm:ss} - 設定を読み込みました\n";
                 StateHasChanged();

@@ -12,5 +12,6 @@ namespace XCaliberBlazor.Services
         SerialPort? GetPort();
         bool Write(byte[] data);
         byte[]? Read();
+        void SetPumpController(PumpController pumpController);
     }
 }

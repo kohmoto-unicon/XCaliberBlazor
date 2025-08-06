@@ -1,4 +1,8 @@
 @page "/log"
+
+@using Microsoft.JSInterop
+@using XCaliberBlazor.Services
+
 @inject ILogService LogService
 @inject IJSRuntime JSRuntime
 @using System.Text
@@ -189,7 +193,7 @@
         StateHasChanged();
     }
 
-    private async Task SaveLog()
+    private void SaveLog()
     {
         try
         {
@@ -214,7 +218,7 @@
         }
     }
 
-    private async Task LoadLog()
+    private void LoadLog()
     {
         try
         {
@@ -268,6 +272,9 @@
 
     private static string ExtractAsciiNumber(byte[] data, int startIndex)
     {
+        if (data == null || startIndex >= data.Length)
+            return string.Empty;
+            
         var sb = new StringBuilder();
         for (int i = startIndex; i < data.Length; i++)
         {
@@ -314,7 +321,8 @@
             }
             else
             {
-                string description;
+                string? description;
+
                 if (pumpErrorDescriptions.TryGetValue(lowerBits, out description))
                 {
                     errorInfo = string.Format("（異常コード: 0x{0:X}, {1}）", lowerBits, description);

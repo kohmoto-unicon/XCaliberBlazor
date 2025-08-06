@@ -11,7 +11,6 @@ namespace XCaliberBlazor.Services
 {
     public class PumpController
     {
-        private readonly ISerialPortService _serialPortService;
         private readonly ILogService _logService;
         private TaskCompletionSource<byte[]>? tcs;
         private readonly object lockObj = new();
